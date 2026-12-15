@@ -1,0 +1,110 @@
+---
+/** Interactive demos for the Multi-Comm Switch: WAN bonding/failover and eFuse remote power-cycling. */
+---
+<div class="demo-block reveal">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Try it · link bonding</p>
+      <h2 class="h2" style="margin-top:16px">Lose a link. Keep the mission.</h2>
+    </div>
+    <p class="lead" style="max-width:42ch">Switch links off to simulate signal loss. Traffic is bonded per packet and fails over automatically.</p>
+  </div>
+  <div class="net-grid">
+    <div class="panel net-panel"><svg id="net-svg" viewBox="0 0 640 280" role="img" aria-label="Link bonding diagram"></svg></div>
+    <div class="panel panel-pad link-ctl" id="link-ctl"></div>
+  </div>
+</div>
+
+<div class="demo-block reveal" style="margin-top:var(--section)">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Try it · remote power control</p>
+      <h2 class="h2" style="margin-top:16px">Frozen modem? Reboot it from shore.</h2>
+    </div>
+    <p class="lead" style="max-width:42ch">Solid-state eFuse outputs at 24 V and 48 V, each switchable over the network during a mission.</p>
+  </div>
+  <div class="grid grid-4" id="efuse-grid"></div>
+</div>
+
+<script>
+  type Link = { n: string; mb: number; on: boolean; y: number };
+  const links: Link[] = [
+    { n: 'Starlink', mb: 180, on: true, y: 40 },
+    { n: '5G / LTE · A', mb: 70, on: true, y: 107 },
+    { n: '5G / LTE · B', mb: 60, on: true, y: 174 },
+    { n: 'IP-mesh radio', mb: 30, on: true, y: 240 },
+  ];
+  const svg = document.getElementById('net-svg')!;
+  const ctl = document.getElementById('link-ctl')!;
+  const C = { acc: '#ff6a1a', off: '#2a3440', ok: '#3ddc97', bad: '#ff5d5d', text: '#e8edf2', mut: '#8d9aaa', box: '#121821', line: '#2e3946' };
+
+  function drawNet() {
+    const active = links.filter((l) => l.on);
+    const total = active.reduce((s, l) => s + l.mb, 0);
+    const ok = active.length > 0;
+    let s = '';
+    links.forEach((l) => {
+      s += `<path d="M150 ${l.y} C 260 ${l.y}, 280 140, 380 140" stroke="${l.on ? C.acc : C.off}" stroke-width="${l.on ? 2.5 : 1.5}" fill="none" class="${l.on ? 'flow' : ''}"/>`;
+      s += `<g opacity="${l.on ? 1 : 0.45}"><rect x="10" y="${l.y - 18}" width="140" height="36" rx="10" fill="${C.box}" stroke="${C.line}"/><circle cx="28" cy="${l.y}" r="4" fill="${l.on ? C.ok : C.bad}"/><text x="40" y="${l.y + 4}" fill="${C.text}" font-size="12" font-family="Inter, sans-serif">${l.n}</text></g>`;
+    });
+    s += `<path d="M470 140 L 520 140" stroke="${ok ? C.ok : C.bad}" stroke-width="3" class="${ok ? 'flow' : ''}"/>`;
+    s += `<rect x="380" y="100" width="90" height="80" rx="14" fill="#1a1109" stroke="${C.acc}"/><text x="425" y="136" text-anchor="middle" fill="#fff" font-size="13" font-weight="600" font-family="Inter, sans-serif">Switch</text><text x="425" y="154" text-anchor="middle" fill="#ffb27a" font-size="12" font-family="Inter, sans-serif">bonding</text>`;
+    s += `<rect x="520" y="110" width="110" height="60" rx="12" fill="${C.box}" stroke="${C.line}"/><text x="575" y="136" text-anchor="middle" fill="${C.text}" font-size="12" font-family="Inter, sans-serif">Ground</text><text x="575" y="152" text-anchor="middle" fill="${C.text}" font-size="12" font-family="Inter, sans-serif">station</text>`;
+    s += `<text x="425" y="216" text-anchor="middle" font-size="13" font-weight="600" font-family="Inter, sans-serif" fill="${ok ? C.ok : C.bad}" class="${ok ? '' : 'blink'}">${ok ? `${total} Mbps · ${active.length} link${active.length > 1 ? 's' : ''} bonded` : 'LINK LOST'}</text>`;
+    s += `<text x="425" y="234" text-anchor="middle" font-size="12" fill="${C.mut}" font-family="Inter, sans-serif">illustrative throughput</text>`;
+    svg.innerHTML = s;
+    ctl.innerHTML = `<h3 class="h4">Simulate links</h3>` + links.map((l, i) => `
+      <button class="link-btn" data-i="${i}" aria-pressed="${l.on}" id="link-toggle-${i}">
+        <span>${l.n}</span><span class="state mono">${l.on ? 'ONLINE' : 'OFFLINE'}</span>
+      </button>`).join('') + `<p class="body-s">Video and telemetry keep flowing while any link is up.</p>`;
+  }
+  ctl.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-i]'); if (!b) return;
+    links[+b.dataset.i!].on = !links[+b.dataset.i!].on; drawNet();
+  });
+  drawNet();
+
+  const outs = [['Starlink terminal', '48 V'], ['5G modem A', '24 V'], ['Mesh radio', '24 V'], ['Gimbal camera', '24 V']];
+  const state = outs.map(() => 'on');
+  const grid = document.getElementById('efuse-grid')!;
+  function drawFuse() {
+    grid.innerHTML = outs.map((o, i) => {
+      const st = state[i];
+      const col = st === 'on' ? C.ok : st === 'off' ? C.bad : '#ffc247';
+      const label = st === 'on' ? 'Online · 0.8 A' : st === 'off' ? 'Powered off' : 'Rebooting…';
+      return `<div class="panel panel-pad fuse">
+        <div class="fuse-top"><span class="body-s mono">${o[1]} · eFuse ${i + 1}</span><span class="led ${st === 'boot' ? 'blink' : ''}" style="background:${col};box-shadow:0 0 12px ${col}"></span></div>
+        <h3 class="h4" style="margin-top:14px">${o[0]}</h3>
+        <p class="fuse-state" style="color:${col}">${label}</p>
+        <button class="btn btn-secondary btn-s btn-block" data-f="${i}" id="efuse-cycle-${i}" ${st !== 'on' ? 'disabled' : ''}>Power-cycle</button>
+      </div>`;
+    }).join('');
+  }
+  grid.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-f]'); if (!b) return;
+    const i = +b.dataset.f!;
+    state[i] = 'off'; drawFuse();
+    setTimeout(() => { state[i] = 'boot'; drawFuse(); }, 900);
+    setTimeout(() => { state[i] = 'on'; drawFuse(); }, 3200);
+  });
+  drawFuse();
+</script>
+
+<style is:global>
+  .net-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+  .net-panel { padding: clamp(12px, 2vw, 28px); background: var(--grain), radial-gradient(circle at 60% 50%, hsl(212 30% 11%), var(--bg-2) 75%); }
+  .link-ctl { display: flex; flex-direction: column; gap: 10px; }
+  .link-btn { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--bg-2); font-size: 14px; transition: background .2s, border-color .2s; }
+  .link-btn:hover { border-color: hsl(214 12% 32%); }
+  .link-btn .state { font-size: 11px; letter-spacing: .1em; color: var(--muted); }
+  .link-btn[aria-pressed="true"] { background: var(--accent-soft); border-color: hsl(21 100% 55% / .4); }
+  .link-btn[aria-pressed="true"] .state { color: var(--accent); }
+  .flow { stroke-dasharray: 6 9; animation: flow 1s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -15; } }
+  .blink { animation: blink 1.1s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .3; } }
+  .fuse-top { display: flex; justify-content: space-between; align-items: center; }
+  .led { width: 10px; height: 10px; border-radius: 50%; }
+  .fuse-state { font-size: 13px; margin: 4px 0 18px; }
+  @media (max-width: 960px) { .net-grid { grid-template-columns: 1fr; } }
+</style>

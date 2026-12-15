@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ExplodedView from '../components/ExplodedView.astro';
+import Arrow from '../components/Arrow.astro';
+import { computeSpecs } from '../data/site';
+
+const highlights = [
+  ['12–60 V', 'One board for 12 V, 24 V and 48 V systems, with surge protection and ideal-diode OR-ing.'],
+  ['4× video', 'Differential analog inputs reject ground bounce from motors and DC-DC converters.'],
+  ['STM32', 'An independent hardware watchdog resets a hung Linux system. Ignition sense gives a clean shutdown.'],
+  ['40 W+', 'A milled thermal pedestal and fins keep the GPU at full load with no fans.'],
+];
+---
+<Base title="Rugged Compute" description="Rugged Compute module: NVIDIA Jetson Orin Nano / NX in a sealed IP67/IP68 fanless housing with 12–60 V input, 4 differential video inputs, isolated CAN/RS-485 and STM32 watchdog.">
+  <PageHero eyebrow="Module 1" title="Rugged Compute" lead="NVIDIA Jetson Orin, surge-proof power, four differential video inputs and a safety MCU, all inside one milled, sealed, fanless block." image="heroModule" position="70% 50%">
+    <a href="/configure/" class="btn btn-primary" id="compute-cta-configure">Configure <Arrow /></a>
+    <button class="btn btn-secondary" data-download="ds-compute" id="compute-cta-datasheet">Download datasheet</button>
+  </PageHero>
+
+  <section class="container section-tight">
+    <div class="grid grid-4">
+      {highlights.map((h, i) => (
+        <div class={`panel panel-pad reveal reveal-d${i}`}>
+          <p class="hl-v">{h[0]}</p>
+          <p class="body-s" style="margin-top:10px">{h[1]}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <div class="section-head reveal">
+      <div><p class="eyebrow">Look inside</p><h2 class="h2" style="margin-top:16px">Engineered layer by layer.</h2></div>
+      <p class="lead" style="max-width:40ch">Drag to rotate, use the slider to explode, and click any layer to see what it does.</p>
+    </div>
+    <div class="reveal"><ExplodedView /></div>
+  </section>
+
+  <section class="container section">
+    <div class="section-head reveal">
+      <div><p class="eyebrow">Specifications</p><h2 class="h2" style="margin-top:16px">Two performance tiers. One housing.</h2></div>
+      <div class="segmented" role="tablist" aria-label="Performance tier">
+        <button role="tab" aria-selected="true" data-tier="nano" id="tier-nano">Orin Nano 8GB</button>
+        <button role="tab" aria-selected="false" data-tier="nx" id="tier-nx">Orin NX 16GB</button>
+      </div>
+    </div>
+    <div class="panel specs reveal">
+      <table>
+        {(['nano', 'nx'] as const).map((t) => (
+          <tbody data-tier-body={t} hidden={t !== 'nano'}>
+            {computeSpecs.tiers[t].map((r) => <tr class="key"><th scope="row">{r[0]}</th><td>{r[1]}</td></tr>)}
+          </tbody>
+        ))}
+        <tbody>
+          {computeSpecs.common.map((r) => <tr><th scope="row">{r[0]}</th><td>{r[1]}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <div class="grid grid-3" style="margin-top:20px">
+      <button class="panel panel-pad dl reveal" data-download="ds-compute" id="dl-ds-compute"><span class="mono kind">PDF</span><strong>Datasheet</strong><span class="body-s">Specs, I/O, dimensions</span></button>
+      <button class="panel panel-pad dl reveal reveal-d1" data-download="step-compute" id="dl-step-compute"><span class="mono kind">STEP</span><strong>3D model</strong><span class="body-s">For your CAD integration</span></button>
+      <button class="panel panel-pad dl reveal reveal-d2" data-download="guide-integration" id="dl-guide"><span class="mono kind">PDF</span><strong>Integration guide</strong><span class="body-s">Pinout, mounting, BSP</span></button>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tier]');
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+    document.querySelectorAll<HTMLElement>('[data-tier-body]').forEach((b) => (b.hidden = b.dataset.tierBody !== t.dataset.tier));
+  }));
+</script>
+
+<style>
+  .hl-v { margin: 0; font-family: var(--font-display); font-size: 30px; font-weight: 600; letter-spacing: -0.03em; color: var(--text); }
+  .specs { overflow: hidden; }
+  .specs table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .specs th, .specs td { text-align: left; padding: 16px 28px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .specs th { width: 30%; font-weight: 400; color: var(--muted); }
+  .specs .key td { font-weight: 600; color: var(--text); }
+  .specs tbody:last-child tr:last-child > * { border-bottom: 0; }
+  .dl { text-align: left; display: flex; flex-direction: column; gap: 6px; transition: border-color .3s, transform .3s var(--ease); }
+  .dl:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+  .kind { font-size: 11px; letter-spacing: .12em; color: var(--accent); }
+  @media (max-width: 620px) { .specs th, .specs td { display: block; width: 100%; padding: 6px 20px; border: 0; } .specs th { padding-top: 16px; } .specs tr { display: block; border-bottom: 1px solid var(--line); padding-bottom: 12px; } }
+</style>

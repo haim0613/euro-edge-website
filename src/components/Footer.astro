@@ -1,0 +1,70 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cta panel metal">
+      <div>
+        <p class="eyebrow">Talk to an engineer</p>
+        <h2 class="h2" style="margin-top:16px;max-width:16ch">Need it on your frame in six weeks?</h2>
+      </div>
+      <div class="row">
+        <a href="/configure/" class="btn btn-primary" id="footer-cta-quote">Configure &amp; request quote
+          <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href={`mailto:${site.email}`} class="btn btn-secondary" id="footer-cta-mail">{site.email}</a>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="about">
+        <a href="/" class="brand">EURO EDGE</a>
+        <p class="body-s">{site.tagline} Designed and assembled in the EU.</p>
+      </div>
+      <div>
+        <h3 class="col-title">Platform</h3>
+        <a href="/compute/">Rugged Compute</a>
+        <a href="/switch/">Multi-Comm Switch</a>
+        <a href="/customization/">Fast customization</a>
+        <a href="/configure/">Configure &amp; quote</a>
+      </div>
+      <div>
+        <h3 class="col-title">Explore</h3>
+        <a href="/applications/">Applications</a>
+        <a href="/quality/">Quality &amp; compliance</a>
+        <a href="/resources/">Resources</a>
+        <a href="/company/">Company</a>
+      </div>
+      <div>
+        <h3 class="col-title">Contact</h3>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <span>{site.legalName}</span>
+        <span>{site.city}</span>
+      </div>
+    </div>
+
+    <div class="legal">
+      <span>© {year} {site.legalName}. All rights reserved.</span>
+      <span class="row" style="gap:20px">
+        <a href="/privacy/">Privacy</a>
+        <span>NVIDIA and Jetson are trademarks of NVIDIA Corporation.</span>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding: var(--section) 0 40px; border-top: 1px solid var(--line); background: linear-gradient(180deg, var(--bg), var(--bg-2)); }
+  .footer-cta { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; padding: clamp(28px, 5vw, 64px); border-radius: var(--radius-l); overflow: hidden; }
+  .footer-cta::after { content: ""; position: absolute; right: -10%; top: -60%; width: 60%; height: 200%; background: radial-gradient(closest-side, hsl(21 100% 55% / .16), transparent); pointer-events: none; }
+  .cols { display: grid; grid-template-columns: 2fr 1fr 1fr 1.3fr; gap: 40px; margin-top: 72px; }
+  .cols a:not(.brand), .cols span { display: block; font-size: 14px; color: var(--muted); padding: 5px 0; transition: color .2s; }
+  .cols a:hover { color: var(--text); }
+  .col-title { font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+  .brand { font-family: var(--font-display); font-weight: 700; letter-spacing: .16em; }
+  .about p { max-width: 34ch; margin-top: 14px; }
+  .legal { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .legal a:hover { color: var(--text); }
+  @media (max-width: 860px) { .cols { grid-template-columns: 1fr 1fr; } .about { grid-column: 1 / -1; } }
+</style>

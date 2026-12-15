@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" description="This page could not be found.">
+  <section class="container nf">
+    <p class="eyebrow mono">404</p>
+    <h1 class="h1" style="margin-top:18px">Signal lost.</h1>
+    <p class="lead mx-auto" style="margin-top:18px">The page you're looking for doesn't exist or has moved.</p>
+    <div class="row" style="justify-content:center;margin-top:32px">
+      <a href="/" class="btn btn-primary" id="nf-home">Back to home</a>
+      <a href="/configure/" class="btn btn-secondary" id="nf-quote">Request a quote</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { text-align: center; padding-block: 160px; }
+  .nf .eyebrow::before { display: none; }
+</style>

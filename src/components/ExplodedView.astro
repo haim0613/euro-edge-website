@@ -1,0 +1,149 @@
+---
+/**
+ * Interactive CSS-3D exploded view of the Rugged Compute module.
+ * Drag to rotate, slider to explode, click a layer for details.
+ */
+const parts = [
+  ['Housing & corner dampers', 'A one-piece anodized 6061-T6 housing, IP67/IP68. 3D-printed semi-rubber corner dampers absorb shock and vibration, and double as the mounting points.'],
+  ['EMI partition', 'A wall milled into the housing that separates the sensitive video decoders from the 12–60 V switching regulator.'],
+  ['Carrier board', '6–10 layer board: 4× ADV7282A-M differential video decoders, isolated CAN and RS-485, gigabit Ethernet switch, STM32 hardware watchdog with ignition sense.'],
+  ['NVIDIA Jetson Orin module', '260-pin SO-DIMM: Orin Nano 8GB (67 TOPS) or Orin NX 16GB (157 TOPS). Ready for Orin Nano 2 and Jetson Thor.'],
+  ['Thermal pads', 'Transfer heat from the Jetson heat spreader and the power MOSFETs straight into the lid pedestal.'],
+  ['Finned lid & thermal pedestal', 'A machined, stepped pedestal presses onto the hot components. The fins shed 40 W+ with no fans.'],
+];
+---
+<div class="xv">
+  <div class="viewer panel">
+    <div class="stage-wrap" id="xv-wrap" role="img" aria-label="Interactive exploded view of the Rugged Compute module">
+      <div class="stage" id="xv-stage">
+        <div class="layer" data-part="0" style="--i:0">
+          <div class="hit base"></div>
+          <div class="hit damper" style="left:-12px;top:-12px"></div>
+          <div class="hit damper" style="right:-12px;top:-12px"></div>
+          <div class="hit damper" style="left:-12px;bottom:-12px"></div>
+          <div class="hit damper" style="right:-12px;bottom:-12px"></div>
+        </div>
+        <div class="layer" data-part="1" style="--i:1">
+          <div class="hit wall" style="left:62%;top:8%;width:6px;height:84%"></div>
+          <div class="hit wall" style="left:62%;top:8%;width:34%;height:6px"></div>
+        </div>
+        <div class="layer" data-part="2" style="--i:2">
+          <div class="hit pcb">
+            <i style="left:8%;top:14%;width:44%;height:10px" class="conn"></i>
+            <i style="left:68%;top:14%" class="ic"></i><i style="left:78%;top:14%" class="ic"></i>
+            <i style="left:68%;top:32%" class="ic"></i><i style="left:78%;top:32%" class="ic"></i>
+            <i style="left:72%;top:66%" class="ic mcu"></i>
+            <i style="left:8%;top:68%;width:34%;height:16px" class="mos"></i>
+          </div>
+        </div>
+        <div class="layer" data-part="3" style="--i:3">
+          <div class="hit som"><i></i></div>
+        </div>
+        <div class="layer" data-part="4" style="--i:4">
+          <div class="hit pad" style="left:19%;top:33%;width:32%;height:30%"></div>
+          <div class="hit pad" style="left:8%;top:72%;width:30%;height:10%"></div>
+        </div>
+        <div class="layer" data-part="5" style="--i:5">
+          <div class="hit lid"></div>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <span class="body-s">Assembled</span>
+      <input type="range" id="xv-explode" min="0" max="100" value="0" aria-label="Explode view" />
+      <span class="body-s">Exploded</span>
+    </div>
+    <p class="hint mono">Drag to rotate</p>
+  </div>
+
+  <div class="side">
+    <ol class="parts panel" id="xv-list">
+      {parts.map((p, i) => (
+        <li><button data-p={i} id={`xv-part-${i}`}><span class="num mono">{String(i + 1).padStart(2, '0')}</span>{p[0]}</button></li>
+      ))}
+    </ol>
+    <div class="panel panel-pad detail" aria-live="polite">
+      <h3 class="h4" id="xv-title">Select a layer</h3>
+      <p class="body-s" id="xv-text" style="margin-top:8px">Click a layer in the 3D view or in the list above.</p>
+    </div>
+  </div>
+</div>
+
+<script is:inline define:vars={{ parts }}>window.__XV_PARTS = parts;</script>
+<script>
+  const parts = (window as any).__XV_PARTS as string[][];
+  const stage = document.getElementById('xv-stage')!;
+  const wrap = document.getElementById('xv-wrap')!;
+  const slider = document.getElementById('xv-explode') as HTMLInputElement;
+  const setE = (v: number) => { slider.value = String(v); stage.style.setProperty('--e', String(v / 100)); };
+  slider.addEventListener('input', () => setE(+slider.value));
+
+  const select = (i: number) => {
+    stage.querySelectorAll<HTMLElement>('.layer').forEach((l) => l.classList.toggle('sel', +l.dataset.part! === i));
+    document.querySelectorAll<HTMLElement>('#xv-list button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.p! === i)));
+    document.getElementById('xv-title')!.textContent = parts[i][0];
+    document.getElementById('xv-text')!.textContent = parts[i][1];
+    if (+slider.value < 40) setE(70);
+  };
+  document.getElementById('xv-list')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button'); if (b) select(+b.dataset.p!);
+  });
+
+  let rx = 58, rz = -34, drag: null | { x: number; y: number; rx: number; rz: number; moved: boolean } = null;
+  wrap.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, rx, rz, moved: false }; });
+  window.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+    rz = drag.rz + dx * 0.4; rx = Math.max(15, Math.min(78, drag.rx - dy * 0.3));
+    stage.style.setProperty('--rx', rx + 'deg'); stage.style.setProperty('--rz', rz + 'deg');
+  });
+  window.addEventListener('pointerup', (e) => {
+    if (drag && !drag.moved) {
+      const layer = (e.target as HTMLElement).closest?.('.layer') as HTMLElement | null;
+      if (layer) select(+layer.dataset.part!);
+    }
+    drag = null;
+  });
+
+  // Auto-explode once when scrolled into view
+  new IntersectionObserver((entries, obs) => {
+    if (entries[0].isIntersecting) { setTimeout(() => setE(70), 300); obs.disconnect(); }
+  }, { threshold: 0.4 }).observe(wrap);
+</script>
+
+<style>
+  .xv { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; }
+  .viewer { overflow: hidden; background: var(--grain), radial-gradient(circle at 50% 42%, hsl(212 30% 13%), var(--bg-2) 70%); }
+  .stage-wrap { height: 460px; perspective: 1400px; display: flex; align-items: center; justify-content: center; cursor: grab; touch-action: none; user-select: none; }
+  .stage-wrap:active { cursor: grabbing; }
+  .stage { position: relative; width: 300px; height: 190px; transform-style: preserve-3d; transform: rotateX(var(--rx, 58deg)) rotateZ(var(--rz, -34deg)); --e: 0; }
+  .layer { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; transform: translateZ(calc(var(--i) * (12px + var(--e) * 62px))); transition: transform .8s var(--ease); }
+  .hit { position: absolute; pointer-events: auto; cursor: pointer; transition: filter .3s, box-shadow .3s; }
+  .layer.sel .hit { filter: brightness(1.35) saturate(1.2); box-shadow: 0 0 0 1px hsl(21 100% 60% / .9), 0 0 50px hsl(21 100% 55% / .35); }
+  .base { inset: 0; border-radius: 16px; background: linear-gradient(135deg, #2c333c, #15191e); box-shadow: inset 0 0 0 9px #20262e, inset 0 0 0 10px #39424d; }
+  .damper { width: 36px; height: 36px; border-radius: 10px; background: #0c0c0d; border: 2px solid #2a2a2a; }
+  .wall { border-radius: 4px; background: linear-gradient(#c8d0d8, #7d8894); }
+  .pcb { inset: 12px; border-radius: 10px; background: #0f3b2c; box-shadow: inset 0 0 0 1px #1f6b50; }
+  .pcb i { position: absolute; display: block; }
+  .pcb .conn { background: #1c1f22; border: 1px solid #444; border-radius: 2px; }
+  .pcb .ic { width: 20px; height: 20px; background: #111; border: 1px solid #555; border-radius: 2px; }
+  .pcb .mcu { border-color: var(--accent); }
+  .pcb .mos { background: repeating-linear-gradient(90deg, #2b2f33 0 6px, #3b4046 6px 9px); border-radius: 2px; }
+  .som { left: 12%; top: 22%; width: 46%; height: 52%; border-radius: 6px; background: #0a4a33; box-shadow: inset 0 0 0 1px #2a8a63; }
+  .som i { position: absolute; inset: 16% 14%; border-radius: 4px; background: linear-gradient(135deg, #d7dde3, #8e99a5); }
+  .pad { border-radius: 4px; background: hsl(21 100% 55% / .78); }
+  .lid { inset: 0; border-radius: 16px; background: repeating-linear-gradient(90deg, #3d4652 0 7px, #1e252d 7px 13px); box-shadow: inset 0 0 0 2px #4a5562; opacity: .95; }
+  .controls { display: flex; align-items: center; gap: 16px; padding: 18px 24px; border-top: 1px solid var(--line); }
+  .hint { position: absolute; top: 18px; left: 22px; font-size: 12px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+  .side { display: flex; flex-direction: column; gap: 20px; }
+  .parts { list-style: none; margin: 0; padding: 8px; }
+  .parts button { width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; padding: 13px 14px; border-radius: 12px; font-size: 15px; color: var(--text-2); transition: background .2s, color .2s; }
+  .parts button:hover { background: var(--surface-3); color: var(--text); }
+  .parts button[aria-pressed="true"] { background: var(--accent-soft); color: var(--text); }
+  .parts .num { font-size: 12px; color: var(--muted); }
+  .parts button[aria-pressed="true"] .num { color: var(--accent); }
+  .detail { flex: 1; }
+  @media (max-width: 960px) { .xv { grid-template-columns: 1fr; } .stage-wrap { height: 380px; } }
+  @media (max-width: 480px) { .stage { transform: scale(.82) rotateX(var(--rx, 58deg)) rotateZ(var(--rz, -34deg)); } }
+</style>
