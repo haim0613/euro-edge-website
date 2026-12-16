@@ -1,20 +1,17 @@
 ---
 import { getImage } from 'astro:assets';
 import { img } from '../data/images';
+import { getDict, scriptJson, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
 
-const scenes = [
-  [img.heroModule, 'Milled from solid 6061-T6 aluminium.'],
-  [img.uav, 'In the air: inspection above offshore wind farms.'],
-  [img.usv, 'At sea: autonomous hydrographic survey.'],
-  [img.ugv, 'On land: agri-robotics in any weather.'],
-  [img.lab, 'Sealed, tested and certified in Poland.'],
-  [img.stack, 'Euro EDGE. One rugged brain.'],
-] as const;
+const sources = [img.heroModule, img.uav, img.usv, img.ugv, img.lab, img.stack];
 const frames = await Promise.all(
-  scenes.map(async ([src, caption]) => ({ src: (await getImage({ src, width: 1600, format: 'webp' })).src, caption })),
+  sources.map(async (src, i) => ({ src: (await getImage({ src, width: 1600, format: 'webp' })).src, caption: t.film.scenes[i] })),
 );
 ---
-<dialog class="film" id="film-modal" aria-label="Euro EDGE film">
+<dialog class="film" id="film-modal" aria-label={t.film.label}>
   <div class="film-box" id="film-box">
     {frames.map((f, i) => <img src={f.src} alt="" class:list={['frame', { on: i === 0 }]} loading="lazy" />)}
     <div class="film-shade"></div>
@@ -22,15 +19,15 @@ const frames = await Promise.all(
   </div>
   <div class="film-track"><div class="film-bar" id="film-bar"></div></div>
   <div class="film-foot">
-    <span class="body-s">Storyboard preview. The final film will use real footage.</span>
-    <button class="btn btn-secondary btn-s" id="film-close">Close</button>
+    <span class="body-s">{t.film.note}</span>
+    <button class="btn btn-secondary btn-s" id="film-close">{t.common.close}</button>
   </div>
 </dialog>
 
-<script is:inline define:vars={{ captions: frames.map((f) => f.caption) }}>window.__FILM = captions;</script>
+<script type="application/json" id="i18n-film" set:html={scriptJson(frames.map((f) => f.caption))} />
 <script>
   const modal = document.getElementById('film-modal') as HTMLDialogElement;
-  const caps = (window as any).__FILM as string[];
+  const caps = JSON.parse(document.getElementById('i18n-film')!.textContent!) as string[];
   const imgs = [...modal.querySelectorAll<HTMLImageElement>('.frame')];
   const cap = document.getElementById('film-cap')!;
   const bar = document.getElementById('film-bar')!;

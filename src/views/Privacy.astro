@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { getDict, fmt, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const p = t.privacy;
+---
+<Base lang={lang} title={p.title} description={fmt(p.description, { legalName: site.legalName })}>
+  <section class="container legal">
+    <p class="eyebrow">{p.eyebrow}</p>
+    <h1 class="h1" style="margin-top:18px">{p.h1}</h1>
+    <p class="body-s" style="margin-top:12px">{p.draft}</p>
+    <div class="prose">
+      <h2 class="h4">{p.controller}</h2>
+      <p>{site.legalName}, {t.site.city}. {p.contact}: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      {p.sections.map((x) => (
+        <>
+          <h2 class="h4">{x[0]}</h2>
+          <p>{x[1]}</p>
+        </>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal { max-width: 780px; padding-block: clamp(80px, 10vw, 128px) var(--section); }
+  .prose { margin-top: 40px; }
+  .prose h2 { margin-top: 32px; }
+  .prose p { color: var(--text-2); margin: 10px 0 0; }
+  .prose a { color: var(--accent); }
+</style>

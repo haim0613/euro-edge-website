@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { img } from '../data/images';
+import { getDict, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const q = t.quality;
+---
+<Base lang={lang} title={q.title} description={q.description}>
+  <PageHero eyebrow={q.eyebrow} title={q.heroTitle} lead={q.lead} image="lab" position="55% 50%" />
+
+  <section class="container section-tight">
+    <div class="section-head reveal"><div><p class="eyebrow">{t.common.process}</p><h2 class="h2" style="margin-top:16px">{q.processTitle}</h2></div></div>
+    <div class="steps">
+      {t.data.qaSteps.map((s, i) => (
+        <details class="panel reveal" open={i === 3}>
+          <summary><span class="n mono">{String(i + 1).padStart(2, '0')}</span><span class="t">{s[0]}</span><span class="plus" aria-hidden="true"></span></summary>
+          <p>{s[1]}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <div class="grid marks">
+      {q.marks.map((m, i) => (
+        <div class={`panel panel-pad mark reveal reveal-d${i % 4}`}><span class="mark-v">{m[0]}</span><span class="body-s">{m[1]}</span></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="split">
+      <div class="reveal">
+        <p class="eyebrow">{q.whyEyebrow}</p>
+        <h2 class="h2" style="margin-top:16px">{q.whyTitle}</h2>
+        <p class="lead" style="margin-top:20px">{q.whyLead}</p>
+      </div>
+      <div class="media reveal reveal-d1" style="aspect-ratio:16/11"><Image src={img.lab} alt={q.imageAlt} widths={[700, 1200]} sizes="(max-width: 960px) 100vw, 600px" style="object-position:70% 50%" /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .steps { display: grid; gap: 10px; }
+  .steps details { padding: 0; }
+  .steps summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 20px; padding: 22px 26px; }
+  .steps summary::-webkit-details-marker { display: none; }
+  .n { font-size: 13px; color: var(--accent); width: 28px; }
+  .t { flex: 1; font-family: var(--font-display); font-weight: 600; font-size: 18px; letter-spacing: -0.01em; }
+  .steps p { margin: 0; padding: 0 26px 24px 74px; color: var(--muted); max-width: 80ch; }
+  .plus { position: relative; width: 14px; height: 14px; flex: none; }
+  .plus::before, .plus::after { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--muted); transition: transform .3s var(--ease); }
+  .plus::after { transform: rotate(90deg); }
+  details[open] .plus::after { transform: rotate(0); }
+  .marks { grid-template-columns: repeat(6, 1fr); }
+  .mark { display: flex; flex-direction: column; gap: 6px; }
+  .mark-v { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+  @media (max-width: 960px) { .marks { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 620px) { .marks { grid-template-columns: 1fr 1fr; } .steps p { padding-left: 26px; } }
+</style>

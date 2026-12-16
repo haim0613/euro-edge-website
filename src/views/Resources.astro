@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import { getDict, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const r = t.resourcesPage;
+---
+<Base lang={lang} title={r.title} description={r.description}>
+  <section class="container intro">
+    <p class="eyebrow">{r.eyebrow}</p>
+    <h1 class="h1" style="margin-top:18px;max-width:16ch">{r.h1}</h1>
+    <p class="lead" style="margin-top:22px">{r.lead}</p>
+  </section>
+
+  <section class="container" style="padding-bottom:var(--section)">
+    <div class="grid grid-3">
+      {t.data.resources.map((x, i) => (
+        <button class={`panel panel-pad res reveal reveal-d${i % 3}`} data-download={x.id} id={`res-${x.id}`}>
+          <span class="kind mono">{x.kind}</span>
+          <h2 class="h4">{x.title}</h2>
+          <span class="body-s">{x.note}</span>
+          <span class="get">{r.requestFile} <Arrow /></span>
+        </button>
+      ))}
+    </div>
+
+    <div class="faq-wrap">
+      <h2 class="h2">{t.common.faq}</h2>
+      <div class="faq">
+        {t.data.faqs.map((f) => (
+          <details><summary><span>{f[0]}</span><span class="plus" aria-hidden="true"></span></summary><p>{f[1]}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { padding-block: clamp(80px, 10vw, 128px) 56px; }
+  .res { text-align: left; display: flex; flex-direction: column; gap: 8px; min-height: 210px; transition: transform .35s var(--ease), border-color .3s; }
+  .res:hover { transform: translateY(-3px); border-color: var(--line-strong); }
+  .kind { font-size: 11px; letter-spacing: .14em; color: var(--accent); margin-bottom: 8px; }
+  .get { margin-top: auto; padding-top: 16px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+  .res:hover .get :global(svg) { transform: translateX(3px); }
+  .faq-wrap { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; margin-top: var(--section); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq details:first-child { border-top: 1px solid var(--line); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; font-size: 18px; font-weight: 500; font-family: var(--font-display); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq p { margin: 0 0 24px; color: var(--muted); }
+  .plus { position: relative; width: 14px; height: 14px; flex: none; }
+  .plus::before, .plus::after { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--muted); transition: transform .3s var(--ease); }
+  .plus::after { transform: rotate(90deg); }
+  details[open] .plus::after { transform: rotate(0); }
+  @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; } }
+</style>

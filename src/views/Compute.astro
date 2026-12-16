@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ExplodedView from '../components/ExplodedView.astro';
+import Arrow from '../components/Arrow.astro';
+import { getDict, lp, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const c = t.compute;
+const specs = t.data.computeSpecs;
+const dl = [
+  { id: 'ds-compute', kind: 'PDF', elId: 'dl-ds-compute' },
+  { id: 'step-compute', kind: 'STEP', elId: 'dl-step-compute' },
+  { id: 'guide-integration', kind: 'PDF', elId: 'dl-guide' },
+];
+---
+<Base lang={lang} title={c.title} description={c.description}>
+  <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} image="heroModule" position="70% 50%">
+    <a href={lp(lang, '/configure/')} class="btn btn-primary" id="compute-cta-configure">{c.configure} <Arrow /></a>
+    <button class="btn btn-secondary" data-download="ds-compute" id="compute-cta-datasheet">{t.common.downloadDatasheet}</button>
+  </PageHero>
+
+  <section class="container section-tight">
+    <div class="grid grid-4">
+      {c.highlights.map((h, i) => (
+        <div class={`panel panel-pad reveal reveal-d${i}`}>
+          <p class="hl-v">{h[0]}</p>
+          <p class="body-s" style="margin-top:10px">{h[1]}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <div class="section-head reveal">
+      <div><p class="eyebrow">{c.insideEyebrow}</p><h2 class="h2" style="margin-top:16px">{c.insideTitle}</h2></div>
+      <p class="lead" style="max-width:40ch">{c.insideLead}</p>
+    </div>
+    <div class="reveal"><ExplodedView lang={lang} /></div>
+  </section>
+
+  <section class="container section">
+    <div class="section-head reveal">
+      <div><p class="eyebrow">{t.common.specifications}</p><h2 class="h2" style="margin-top:16px">{c.specsTitle}</h2></div>
+      <div class="segmented" role="tablist" aria-label={c.tierAria}>
+        <button role="tab" aria-selected="true" data-tier="nano" id="tier-nano">Orin Nano 8GB</button>
+        <button role="tab" aria-selected="false" data-tier="nx" id="tier-nx">Orin NX 16GB</button>
+      </div>
+    </div>
+    <div class="panel specs reveal">
+      <table>
+        {(['nano', 'nx'] as const).map((tier) => (
+          <tbody data-tier-body={tier} hidden={tier !== 'nano'}>
+            {specs[tier].map((r) => <tr class="key"><th scope="row">{r[0]}</th><td>{r[1]}</td></tr>)}
+          </tbody>
+        ))}
+        <tbody>
+          {specs.common.map((r) => <tr><th scope="row">{r[0]}</th><td>{r[1]}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <div class="grid grid-3" style="margin-top:20px">
+      {dl.map((d, i) => (
+        <button class={`panel panel-pad dl reveal${i ? ` reveal-d${i}` : ''}`} data-download={d.id} id={d.elId}><span class="mono kind">{d.kind}</span><strong>{c.downloads[i][0]}</strong><span class="body-s">{c.downloads[i][1]}</span></button>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tier]');
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+    document.querySelectorAll<HTMLElement>('[data-tier-body]').forEach((b) => (b.hidden = b.dataset.tierBody !== t.dataset.tier));
+  }));
+</script>
+
+<style>
+  .hl-v { margin: 0; font-family: var(--font-display); font-size: 30px; font-weight: 600; letter-spacing: -0.03em; color: var(--text); }
+  .specs { overflow: hidden; }
+  .specs table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .specs th, .specs td { text-align: left; padding: 16px 28px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .specs th { width: 30%; font-weight: 400; color: var(--muted); }
+  .specs .key td { font-weight: 600; color: var(--text); }
+  .specs tbody:last-child tr:last-child > * { border-bottom: 0; }
+  .dl { text-align: left; display: flex; flex-direction: column; gap: 6px; transition: border-color .3s, transform .3s var(--ease); }
+  .dl:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+  .kind { font-size: 11px; letter-spacing: .12em; color: var(--accent); }
+  @media (max-width: 620px) { .specs th, .specs td { display: block; width: 100%; padding: 6px 20px; border: 0; } .specs th { padding-top: 16px; } .specs tr { display: block; border-bottom: 1px solid var(--line); padding-bottom: 12px; } }
+</style>

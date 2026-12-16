@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SwitchDemos from '../components/SwitchDemos.astro';
+import Arrow from '../components/Arrow.astro';
+import { img } from '../data/images';
+import { getDict, lp, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const s = t.switchPage;
+---
+<Base lang={lang} title={s.title} description={s.description}>
+  <PageHero eyebrow={s.eyebrow} title={s.heroTitle} lead={s.lead} image="stack" position="60% 40%">
+    <a href={lp(lang, '/configure/?stack=1')} class="btn btn-primary" id="switch-cta-configure">{s.addToConfig} <Arrow /></a>
+    <button class="btn btn-secondary" data-download="ds-switch" id="switch-cta-datasheet">{t.common.downloadDatasheet}</button>
+  </PageHero>
+
+  <section class="container section-tight">
+    <SwitchDemos lang={lang} />
+  </section>
+
+  <section class="container section">
+    <div class="split">
+      <div class="media reveal" style="aspect-ratio:4/3"><Image src={img.stack} alt={s.stackAlt} widths={[600, 1000]} sizes="(max-width: 960px) 100vw, 600px" /></div>
+      <div class="reveal reveal-d1">
+        <p class="eyebrow">{s.exportEyebrow}</p>
+        <h2 class="h2" style="margin-top:16px">{s.exportTitle}</h2>
+        <p class="lead" style="margin-top:20px">{s.exportLead}</p>
+        <div class="facts">
+          {s.facts.map((f) => <div><span class="fact-v">{f[0]}</span><span class="body-s">{f[1]}</span></div>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" style="padding-bottom:var(--section)">
+    <div class="section-head reveal"><div><p class="eyebrow">{t.common.specifications}</p><h2 class="h2" style="margin-top:16px">{s.title}</h2></div></div>
+    <div class="panel specs reveal">
+      <table><tbody>{t.data.switchSpecs.map((r) => <tr><th scope="row">{r[0]}</th><td>{r[1]}</td></tr>)}</tbody></table>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .facts { display: flex; gap: 36px; flex-wrap: wrap; margin-top: 32px; }
+  .facts div { display: flex; flex-direction: column; gap: 2px; }
+  .fact-v { font-family: var(--font-display); font-size: 30px; font-weight: 600; letter-spacing: -0.03em; }
+  .specs { overflow: hidden; }
+  .specs table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .specs th, .specs td { text-align: left; padding: 16px 28px; border-bottom: 1px solid var(--line); }
+  .specs th { width: 30%; font-weight: 400; color: var(--muted); }
+  .specs tr:last-child > * { border-bottom: 0; }
+  @media (max-width: 620px) { .specs th, .specs td { display: block; width: 100%; padding: 6px 20px; border: 0; } .specs th { padding-top: 16px; } .specs tr { display: block; border-bottom: 1px solid var(--line); padding-bottom: 12px; } }
+</style>

@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import { img, type ImgKey } from '../data/images';
+import { getDict, lp, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const a = t.applicationsPage;
+---
+<Base lang={lang} title={a.title} description={a.description}>
+  <section class="container intro">
+    <p class="eyebrow">{a.eyebrow}</p>
+    <h1 class="h1" style="margin-top:18px;max-width:14ch">{a.h1}</h1>
+    <p class="lead" style="margin-top:22px">{a.lead}</p>
+    <nav class="jump" aria-label={a.jumpAria}>
+      {t.data.applications.map((x) => <a href={`#${x.id}`} class="chip">{x.tag}</a>)}
+    </nav>
+  </section>
+
+  {t.data.applications.map((x, i) => (
+    <section id={x.id} class="container app-block">
+      <div class="media hero-img reveal">
+        <Image src={img[x.image as ImgKey]} alt={x.title} widths={[800, 1400, 2000]} sizes="(max-width: 1240px) 100vw, 1200px" />
+        <div class="hero-cap">
+          <p class="eyebrow">{String(i + 1).padStart(2, '0')} · {x.tag}</p>
+          <h2 class="h2" style="margin-top:14px;max-width:16ch">{x.title}</h2>
+          <p class="lead" style="margin-top:14px;max-width:46ch">{x.intro}</p>
+        </div>
+      </div>
+      <div class="grid grid-3" style="margin-top:20px">
+        {x.points.map((p, k) => (
+          <div class={`panel panel-pad reveal reveal-d${k}`}>
+            <h3 class="h4">{p[0]}</h3>
+            <p class="body-s" style="margin-top:8px">{p[1]}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="container section-tight center">
+    <h2 class="h2 mx-auto" style="max-width:20ch">{a.ctaTitle}</h2>
+    <div class="row" style="justify-content:center;margin-top:28px">
+      <a href={lp(lang, '/customization/')} class="btn btn-secondary" id="apps-cta-custom">{a.ctaCustom}</a>
+      <a href={lp(lang, '/configure/')} class="btn btn-primary" id="apps-cta-configure">{t.common.configureQuote} <Arrow /></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { padding-block: clamp(80px, 10vw, 128px) 48px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+  .jump .chip:hover { border-color: var(--line-strong); color: var(--text); }
+  .app-block { padding-block: 40px; }
+  .hero-img { aspect-ratio: 21 / 9; }
+  .hero-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, hsl(215 22% 3% / .94), hsl(215 22% 3% / .6) 45%, hsl(215 22% 3% / .1) 80%), linear-gradient(0deg, hsl(215 22% 3% / .7), transparent 55%); }
+  .hero-cap { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(24px, 5vw, 64px); }
+  @media (max-width: 760px) {
+    .hero-img { aspect-ratio: auto; display: flex; flex-direction: column; }
+    .hero-img :global(img) { aspect-ratio: 16 / 10; }
+    .hero-img::after { display: none; }
+    .hero-cap { position: relative; padding: 24px; }
+  }
+</style>

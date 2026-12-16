@@ -3,18 +3,15 @@
  * Interactive CSS-3D exploded view of the Rugged Compute module.
  * Drag to rotate, slider to explode, click a layer for details.
  */
-const parts = [
-  ['Housing & corner dampers', 'A one-piece anodized 6061-T6 housing, IP67/IP68. 3D-printed semi-rubber corner dampers absorb shock and vibration, and double as the mounting points.'],
-  ['EMI partition', 'A wall milled into the housing that separates the sensitive video decoders from the 12–60 V switching regulator.'],
-  ['Carrier board', '6–10 layer board: 4× ADV7282A-M differential video decoders, isolated CAN and RS-485, gigabit Ethernet switch, STM32 hardware watchdog with ignition sense.'],
-  ['NVIDIA Jetson Orin module', '260-pin SO-DIMM: Orin Nano 8GB (67 TOPS) or Orin NX 16GB (157 TOPS). Ready for Orin Nano 2 and Jetson Thor.'],
-  ['Thermal pads', 'Transfer heat from the Jetson heat spreader and the power MOSFETs straight into the lid pedestal.'],
-  ['Finned lid & thermal pedestal', 'A machined, stepped pedestal presses onto the hot components. The fins shed 40 W+ with no fans.'],
-];
+import { getDict, scriptJson, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const x = getDict(lang).explodedView;
+const parts = x.parts;
 ---
 <div class="xv">
   <div class="viewer panel">
-    <div class="stage-wrap" id="xv-wrap" role="img" aria-label="Interactive exploded view of the Rugged Compute module">
+    <div class="stage-wrap" id="xv-wrap" role="img" aria-label={x.aria}>
       <div class="stage" id="xv-stage">
         <div class="layer" data-part="0" style="--i:0">
           <div class="hit base"></div>
@@ -49,11 +46,11 @@ const parts = [
       </div>
     </div>
     <div class="controls">
-      <span class="body-s">Assembled</span>
-      <input type="range" id="xv-explode" min="0" max="100" value="0" aria-label="Explode view" />
-      <span class="body-s">Exploded</span>
+      <span class="body-s">{x.assembled}</span>
+      <input type="range" id="xv-explode" min="0" max="100" value="0" aria-label={x.sliderAria} />
+      <span class="body-s">{x.exploded}</span>
     </div>
-    <p class="hint mono">Drag to rotate</p>
+    <p class="hint mono">{x.drag}</p>
   </div>
 
   <div class="side">
@@ -63,15 +60,15 @@ const parts = [
       ))}
     </ol>
     <div class="panel panel-pad detail" aria-live="polite">
-      <h3 class="h4" id="xv-title">Select a layer</h3>
-      <p class="body-s" id="xv-text" style="margin-top:8px">Click a layer in the 3D view or in the list above.</p>
+      <h3 class="h4" id="xv-title">{x.selectTitle}</h3>
+      <p class="body-s" id="xv-text" style="margin-top:8px">{x.selectText}</p>
     </div>
   </div>
 </div>
 
-<script is:inline define:vars={{ parts }}>window.__XV_PARTS = parts;</script>
+<script type="application/json" id="i18n-xv" set:html={scriptJson(parts)} />
 <script>
-  const parts = (window as any).__XV_PARTS as string[][];
+  const parts = JSON.parse(document.getElementById('i18n-xv')!.textContent!) as string[][];
   const stage = document.getElementById('xv-stage')!;
   const wrap = document.getElementById('xv-wrap')!;
   const slider = document.getElementById('xv-explode') as HTMLInputElement;

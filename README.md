@@ -18,6 +18,8 @@ Built with [Astro](https://astro.build) (static output) and vanilla CSS. Images 
 | `/company/`, `/privacy/` | Company profile and a draft GDPR notice |
 | `/configure/` | Configurator → details & export screening → confirmation (`?stack=1`, `?custom=1` presets) |
 
+Every page also exists in **Polish (`/pl/…`), German (`/de/…`) and Ukrainian (`/uk/…`)**. English stays at the root with no prefix. A language switcher in the header keeps visitors on the same page, and each page has `hreflang` alternates plus `x-default`.
+
 ## Develop
 
 ```bash
@@ -36,8 +38,26 @@ Copy `.env.example` to `.env`:
 - `PUBLIC_LEAD_ENDPOINT`: URL that quote and download requests are POSTed to as JSON (Formspree, HubSpot forms API, Make/Zapier webhook or your own API). If it's empty, the site opens the visitor's email client with a pre-filled request to the address in `src/data/site.ts`.
 - `PUBLIC_NOINDEX`: `true` (default) adds `noindex` and makes `robots.txt` disallow all crawling. **Set it to `false` only at public launch.**
 
-All copy, prices, specs, FAQ and contact details live in **`src/data/site.ts`**.
+- **Text** (copy, specs, FAQ, form labels) lives in the dictionaries `src/i18n/en.ts` (master), `pl.ts`, `de.ts` and `uk.ts`. The translations are typed against the English one, so a missing key fails `npx astro check`.
+- **Language-independent data** (prices, contact email, company name, domain, nav order) lives in **`src/data/site.ts`**.
+- Pages are in `src/views/*.astro` and take a `lang` prop. `src/pages/*.astro` (English) and `src/pages/[lang]/*.astro` (pl, de, uk) are thin route wrappers.
 Images are registered in `src/data/images.ts` (files in `src/assets/img/`).
+
+## Translations
+
+```bash
+npx astro check                                                   # types: every dictionary matches en.ts
+node --experimental-strip-types --no-warnings scripts/check-i18n.mjs  # structure, array lengths, {placeholders}
+```
+
+When you change English text, change the same key in `pl.ts`, `de.ts` and `uk.ts`, then run both commands.
+
+To add a language (for example `cs`):
+1. Add it to `locales` and `langMeta` in `src/i18n/config.ts`, and to the language regex in `stripLang`.
+2. Create `src/i18n/cs.ts` that exports a `Dict` (copy `en.ts` and translate the values).
+3. Add the file to the `import.meta.glob` in `src/i18n/index.ts`.
+
+Form option values (country, industry, timing, platform) are sent to sales in English whatever the page language; only the visible labels are translated. The sales email/payload includes the visitor's language.
 
 ## Before launch: checklist
 
@@ -47,7 +67,7 @@ Images are registered in `src/data/images.ts` (files in `src/assets/img/`).
 - [ ] Connect `PUBLIC_LEAD_ENDPOINT` to the CRM and set up the auto-reply that sends datasheets.
 - [ ] Have counsel review the privacy notice; add a cookie banner if analytics are added.
 - [ ] Confirm the final prices, volume discounts and the MIL-STD-810H and EN 55032 claims once testing is complete.
-- [ ] Add PL and DE (and optionally HE) translations.
+- [ ] Have native speakers review the PL, DE and UA texts, especially the privacy notice and legal wording.
 
 ## Deploy
 

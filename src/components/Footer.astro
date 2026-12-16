@@ -1,16 +1,22 @@
 ---
 import { site } from '../data/site';
+import { getDict, lp, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const f = t.footer;
+const l = (p: string) => lp(lang, p);
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="container">
     <div class="footer-cta panel metal">
       <div>
-        <p class="eyebrow">Talk to an engineer</p>
-        <h2 class="h2" style="margin-top:16px;max-width:16ch">Need it on your frame in six weeks?</h2>
+        <p class="eyebrow">{f.eyebrow}</p>
+        <h2 class="h2" style="margin-top:16px;max-width:16ch">{f.title}</h2>
       </div>
       <div class="row">
-        <a href="/configure/" class="btn btn-primary" id="footer-cta-quote">Configure &amp; request quote
+        <a href={l('/configure/')} class="btn btn-primary" id="footer-cta-quote">{t.common.configureRequestQuote}
           <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <a href={`mailto:${site.email}`} class="btn btn-secondary" id="footer-cta-mail">{site.email}</a>
@@ -19,36 +25,36 @@ const year = new Date().getFullYear();
 
     <div class="cols">
       <div class="about">
-        <a href="/" class="brand">EURO EDGE</a>
-        <p class="body-s">{site.tagline} Designed and assembled in the EU.</p>
+        <a href={l('/')} class="brand">EURO EDGE</a>
+        <p class="body-s">{t.site.tagline} {f.madeIn}</p>
       </div>
       <div>
-        <h3 class="col-title">Platform</h3>
-        <a href="/compute/">Rugged Compute</a>
-        <a href="/switch/">Multi-Comm Switch</a>
-        <a href="/customization/">Fast customization</a>
-        <a href="/configure/">Configure &amp; quote</a>
+        <h3 class="col-title">{f.platform}</h3>
+        <a href={l('/compute/')}>{f.compute}</a>
+        <a href={l('/switch/')}>{f.switch}</a>
+        <a href={l('/customization/')}>{f.customization}</a>
+        <a href={l('/configure/')}>{t.common.configureQuote}</a>
       </div>
       <div>
-        <h3 class="col-title">Explore</h3>
-        <a href="/applications/">Applications</a>
-        <a href="/quality/">Quality &amp; compliance</a>
-        <a href="/resources/">Resources</a>
-        <a href="/company/">Company</a>
+        <h3 class="col-title">{f.explore}</h3>
+        <a href={l('/applications/')}>{f.applications}</a>
+        <a href={l('/quality/')}>{f.quality}</a>
+        <a href={l('/resources/')}>{f.resources}</a>
+        <a href={l('/company/')}>{f.company}</a>
       </div>
       <div>
-        <h3 class="col-title">Contact</h3>
+        <h3 class="col-title">{f.contact}</h3>
         <a href={`mailto:${site.email}`}>{site.email}</a>
         <span>{site.legalName}</span>
-        <span>{site.city}</span>
+        <span>{t.site.city}</span>
       </div>
     </div>
 
     <div class="legal">
-      <span>© {year} {site.legalName} All rights reserved.</span>
+      <span>© {year} {site.legalName} {f.rights}</span>
       <span class="row" style="gap:20px">
-        <a href="/privacy/">Privacy</a>
-        <span>NVIDIA and Jetson are trademarks of NVIDIA Corporation.</span>
+        <a href={l('/privacy/')}>{f.privacy}</a>
+        <span>{f.trademark}</span>
       </span>
     </div>
   </div>

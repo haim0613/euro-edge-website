@@ -1,0 +1,237 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Film from '../components/Film.astro';
+import Arrow from '../components/Arrow.astro';
+import { pricing } from '../data/site';
+import { img, type ImgKey } from '../data/images';
+import { getDict, langMeta, lp, makeEur, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const h = t.home;
+const l = (p: string) => lp(lang, p);
+const eur = makeEur(langMeta[lang].intl);
+
+const productMeta = [
+  { href: l('/compute/'), price: pricing.nano, image: img.heroModule, pos: '68% 50%' },
+  { href: l('/switch/'), price: pricing.switch, image: img.stack, pos: '50% 22%' },
+  { href: l('/configure/?stack=1'), price: pricing.nano + pricing.switch, image: img.stack, pos: '50% 60%' },
+];
+const products = h.products.map((p, i) => ({ ...p, ...productMeta[i] }));
+---
+<Base lang={lang} description={h.description}>
+  <PageHero tall eyebrow={h.eyebrow} title={h.title} lead={h.lead} image="heroModule" position="70% 50%">
+    <a href={l('/configure/')} class="btn btn-primary" id="hero-cta-configure">{t.common.configureRequestQuote} <Arrow /></a>
+    <button class="btn btn-secondary" data-film id="hero-cta-film">
+      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z" fill="var(--accent)"/></svg>
+      {h.watchFilm}
+    </button>
+  </PageHero>
+
+  <!-- stats -->
+  <div class="container stats-wrap">
+    <dl class="stats panel" aria-label={h.statsAria}>
+      {t.data.heroStats.map((s) => (
+        <div class="stat">
+          <dt class="sr-only">{s.label}</dt>
+          <dd><span class="stat-v">{s.value}</span>{s.unit && <span class="stat-u"> {s.unit}</span>}</dd>
+          <p class="body-s">{s.label}</p>
+        </div>
+      ))}
+    </dl>
+  </div>
+
+  <!-- four boxes -> one -->
+  <section class="section container split">
+    <div class="reveal">
+      <p class="eyebrow">{h.consEyebrow}</p>
+      <h2 class="h2" style="margin-top:18px" set:html={h.consTitle} />
+      <p class="lead" style="margin-top:20px">{h.consLead}</p>
+      <div class="segmented" style="margin-top:32px" role="group" aria-label={h.compareAria}>
+        <button id="cons-before" aria-pressed="false">{h.before}</button>
+        <button id="cons-after" aria-pressed="true">{h.after}</button>
+      </div>
+    </div>
+    <div class="cons panel reveal reveal-d1" id="cons" data-state="after">
+      <div class="cons-before">
+        <svg class="wires" viewBox="0 0 400 380" preserveAspectRatio="none" aria-hidden="true"><path d="M100 120 C 180 60, 220 300, 300 250 M120 140 C 260 160, 140 300, 290 120 M90 260 C 200 200, 230 330, 310 280" stroke="var(--bad)" stroke-opacity=".5" stroke-width="2" fill="none"/></svg>
+        {h.looseParts.map((b) => (
+          <div class="loose"><strong>{b[0]}</strong><span class="body-s">{b[1]}</span></div>
+        ))}
+      </div>
+      <div class="cons-after">
+        <Image src={img.heroModule} alt={h.moduleAlt} widths={[600, 1000]} sizes="(max-width: 960px) 100vw, 600px" style="object-position:70% 50%" />
+        <div class="cons-chips">
+          {h.chips.map((c) => <span class="chip">{c}</span>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- platform -->
+  <section class="container" style="padding-bottom:var(--section)">
+    <div class="section-head reveal">
+      <div><p class="eyebrow">{h.platformEyebrow}</p><h2 class="h2" style="margin-top:16px">{h.platformTitle}</h2></div>
+      <a href={l('/configure/')} class="btn btn-secondary">{h.platformCta} <Arrow /></a>
+    </div>
+    <div class="grid grid-3">
+      {products.map((p, i) => (
+        <a href={p.href} class={`product panel reveal reveal-d${i}`}>
+          <div class="media product-media"><Image src={p.image} alt="" widths={[500, 800]} sizes="(max-width: 620px) 100vw, 400px" style={`object-position:${p.pos}`} /></div>
+          <div class="product-body">
+            <p class="eyebrow">{p.tag}</p>
+            <h3 class="h3" style="margin-top:12px">{p.title}</h3>
+            <p class="body-s" style="margin-top:8px">{p.text}</p>
+            <div class="product-foot"><span>{t.common.from} <strong>{eur(p.price)}</strong> <span class="muted">{t.common.exclVat}</span></span><span class="go"><Arrow /></span></div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- applications -->
+  <section class="container" style="padding-bottom:var(--section)">
+    <div class="section-head reveal">
+      <div><p class="eyebrow">{h.appsEyebrow}</p><h2 class="h2" style="margin-top:16px">{h.appsTitle}</h2></div>
+      <a href={l('/applications/')} class="link">{h.appsAll} <Arrow /></a>
+    </div>
+    <div class="grid grid-4">
+      {t.data.applications.map((a, i) => (
+        <a href={l(`/applications/#${a.id}`)} class={`media app shade-b reveal reveal-d${i % 4}`}>
+          <Image src={img[a.image as ImgKey]} alt={a.title} widths={[400, 700]} sizes="(max-width: 620px) 100vw, 300px" />
+          <div class="app-cap"><p class="eyebrow">{a.tag}</p><h3 class="h4" style="margin-top:8px">{a.title}</h3></div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- comparison -->
+  <section class="container" style="padding-bottom:var(--section)">
+    <div class="section-head reveal"><div><p class="eyebrow">{h.whyEyebrow}</p><h2 class="h2" style="margin-top:16px">{h.whyTitle}</h2></div></div>
+    <div class="panel table-wrap reveal">
+      <table class="compare">
+        <thead><tr><th scope="col"><span class="sr-only">{h.compareHead[0]}</span></th><th scope="col">{h.compareHead[1]}</th><th scope="col" class="us">{h.compareHead[2]}</th><th scope="col">{h.compareHead[3]}</th></tr></thead>
+        <tbody>
+          {h.compareRows.map((r) => (
+            <tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td class="us">{r[2]}</td><td>{r[3]}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- proof -->
+  <section class="container split" style="padding-bottom:var(--section)">
+    <div class="media proof reveal"><Image src={img.lab} alt={h.proofAlt} widths={[700, 1200]} sizes="(max-width: 960px) 100vw, 640px" /></div>
+    <div class="reveal reveal-d1">
+      <p class="eyebrow">{h.proofEyebrow}</p>
+      <h2 class="h2" style="margin-top:16px">{h.proofTitle}</h2>
+      <ul class="ticks">
+        {h.proofTicks.map((x) => <li>{x}</li>)}
+      </ul>
+      <a href={l('/quality/')} class="btn btn-secondary" style="margin-top:32px">{h.proofCta} <Arrow /></a>
+    </div>
+  </section>
+
+  <!-- customization -->
+  <section class="container" style="padding-bottom:var(--section)">
+    <div class="custom panel metal reveal">
+      <div>
+        <p class="eyebrow">{h.customEyebrow}</p>
+        <h2 class="h2" style="margin-top:16px;max-width:15ch">{h.customTitle}</h2>
+      </div>
+      <div class="custom-facts">
+        {h.customFacts.map((f) => <div><span class="stat-v">{f[0]}</span><p class="body-s">{f[1]}</p></div>)}
+      </div>
+      <a href={l('/customization/')} class="btn btn-primary">{h.customCta} <Arrow /></a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="container narrow" style="padding-bottom:calc(var(--section) * .6)">
+    <div class="reveal"><p class="eyebrow">{t.common.faq}</p><h2 class="h2" style="margin-top:16px">{h.faqTitle}</h2></div>
+    <div class="faq reveal" style="margin-top:40px">
+      {t.data.faqs.map((f) => (
+        <details>
+          <summary><span>{f[0]}</span><span class="plus" aria-hidden="true"></span></summary>
+          <p>{f[1]}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <Film lang={lang} />
+</Base>
+
+<script>
+  const cons = document.getElementById('cons')!;
+  const b = document.getElementById('cons-before')!, a = document.getElementById('cons-after')!;
+  const set = (after: boolean) => { cons.dataset.state = after ? 'after' : 'before'; a.setAttribute('aria-pressed', String(after)); b.setAttribute('aria-pressed', String(!after)); };
+  b.addEventListener('click', () => set(false)); a.addEventListener('click', () => set(true));
+</script>
+
+<style>
+  .stats-wrap { position: relative; margin-top: -56px; z-index: 2; }
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; border-radius: var(--radius-l); overflow: hidden; box-shadow: var(--shadow-l); }
+  .stat { padding: 26px 28px; border-left: 1px solid var(--line); }
+  .stat:first-child { border-left: 0; }
+  .stat dd { margin: 0; }
+  .stat-v { font-family: var(--font-display); font-size: clamp(28px, 3vw, 38px); font-weight: 600; letter-spacing: -0.03em; }
+  .stat-u { color: var(--muted); font-size: 15px; }
+  .stat .body-s { margin: 4px 0 0; font-size: 13px; }
+  @media (max-width: 960px) { .stats { grid-template-columns: repeat(2, 1fr); } .stat { border-top: 1px solid var(--line); } .stat:nth-child(odd) { border-left: 0; } .stat:last-child { grid-column: 1 / -1; } }
+
+  .cons { height: 420px; overflow: hidden; padding: 0; }
+  .cons-before, .cons-after { position: absolute; inset: 0; transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .cons-before { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 28px; }
+  .wires { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .loose { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 18px; border-radius: 12px; border: 1px dashed var(--line-strong); background: var(--bg-2); font-size: 15px; }
+  .cons-after :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .cons-chips { position: absolute; left: 0; right: 0; bottom: 0; padding: 24px; display: flex; flex-wrap: wrap; gap: 8px; background: linear-gradient(0deg, var(--bg), transparent); }
+  .cons[data-state="after"] .cons-before { opacity: 0; transform: scale(.94); pointer-events: none; }
+  .cons[data-state="before"] .cons-after { opacity: 0; transform: scale(1.05); pointer-events: none; }
+
+  .product { display: flex; flex-direction: column; overflow: hidden; transition: transform .4s var(--ease), border-color .3s; }
+  .product:hover { transform: translateY(-4px); border-color: var(--line-strong); }
+  .product-media { aspect-ratio: 4 / 3; border: 0; border-radius: 0; border-bottom: 1px solid var(--line); }
+  .product:hover .product-media :global(img) { transform: scale(1.05); }
+  .product-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+  .product-foot { margin-top: auto; padding-top: 22px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
+  .go { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line-strong); display: grid; place-items: center; transition: background .3s, color .3s, border-color .3s; }
+  .product:hover .go { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+  .app { aspect-ratio: 3 / 4; display: block; }
+  .app-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px; z-index: 1; }
+
+  .table-wrap { overflow-x: auto; }
+  .compare { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 15px; }
+  .compare th, .compare td { text-align: left; padding: 18px 24px; border-bottom: 1px solid var(--line); }
+  .compare thead th { font-weight: 500; font-size: 13px; color: var(--muted); }
+  .compare tbody th { font-weight: 400; color: var(--text-2); }
+  .compare tr:last-child > * { border-bottom: 0; }
+  .compare .us { background: var(--accent-soft); color: var(--text); font-weight: 500; }
+  .compare thead .us { color: var(--accent); font-weight: 600; }
+
+  .proof { aspect-ratio: 16 / 10; }
+  .ticks { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+  .ticks li { display: flex; gap: 14px; color: var(--text-2); }
+  .ticks li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23ff6a1a' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center no-repeat; }
+
+  .custom { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 40px; align-items: end; padding: clamp(28px, 5vw, 64px); border-radius: var(--radius-l); overflow: hidden; }
+  .custom-facts { display: flex; gap: 32px; flex-wrap: wrap; }
+  .custom-facts .body-s { margin: 2px 0 0; }
+  @media (max-width: 960px) { .custom { grid-template-columns: 1fr; align-items: start; } }
+
+  .narrow { max-width: 860px; }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; font-size: 18px; font-weight: 500; font-family: var(--font-display); letter-spacing: -0.01em; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq p { margin: 0 0 24px; color: var(--muted); max-width: 64ch; }
+  .plus { position: relative; width: 14px; height: 14px; flex: none; }
+  .plus::before, .plus::after { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--muted); transition: transform .3s var(--ease); }
+  .plus::after { transform: rotate(90deg); }
+  .faq details[open] .plus::after { transform: rotate(0); }
+</style>

@@ -1,34 +1,40 @@
 ---
-import { resources, site } from '../data/site';
+import { getDict, scriptJson, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const d = t.download;
+const strings = { ...d, resources: t.data.resources.map((r) => ({ id: r.id, title: r.title })) };
 ---
 <dialog class="dl-modal" id="download-modal" aria-labelledby="dl-title">
-  <form method="dialog" class="dl-close-form"><button class="dl-x" aria-label="Close" id="dl-close">✕</button></form>
+  <form method="dialog" class="dl-close-form"><button class="dl-x" aria-label={t.common.close} id="dl-close">✕</button></form>
   <div id="dl-step-form">
-    <p class="eyebrow">Engineering resources</p>
-    <h2 class="h3" id="dl-title" style="margin-top:14px">Datasheet</h2>
-    <p class="body-s" style="margin-top:8px">Enter your business email and we'll send the file straight away. We'll only use it for this request and related engineering updates.</p>
+    <p class="eyebrow">{d.eyebrow}</p>
+    <h2 class="h3" id="dl-title" style="margin-top:14px">{d.defaultTitle}</h2>
+    <p class="body-s" style="margin-top:8px">{d.intro}</p>
     <form id="dl-form" novalidate style="margin-top:22px" class="stack-s">
-      <label class="sr-only" for="dl-email">Business email</label>
-      <input class="field" id="dl-email" name="email" type="email" placeholder="name@company.com" autocomplete="email" required />
-      <label class="sr-only" for="dl-company">Company</label>
-      <input class="field" id="dl-company" name="company" placeholder="Company" autocomplete="organization" />
+      <label class="sr-only" for="dl-email">{d.emailLabel}</label>
+      <input class="field" id="dl-email" name="email" type="email" placeholder={d.emailPlaceholder} autocomplete="email" required />
+      <label class="sr-only" for="dl-company">{d.companyPlaceholder}</label>
+      <input class="field" id="dl-company" name="company" placeholder={d.companyPlaceholder} autocomplete="organization" />
       <p class="field-error" id="dl-error" role="alert"></p>
-      <button class="btn btn-primary btn-block" type="submit" id="dl-submit">Send me the file</button>
+      <button class="btn btn-primary btn-block" type="submit" id="dl-submit">{d.submit}</button>
     </form>
   </div>
   <div id="dl-step-done" hidden class="center">
     <div class="ok-badge" aria-hidden="true">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>
     </div>
-    <h2 class="h3" style="margin-top:18px">Request received</h2>
-    <p class="body-s" id="dl-done-text" style="margin-top:8px">Check your inbox in a few minutes.</p>
-    <button class="btn btn-secondary" style="margin-top:22px" id="dl-done-close">Close</button>
+    <h2 class="h3" style="margin-top:18px">{d.doneTitle}</h2>
+    <p class="body-s" id="dl-done-text" style="margin-top:8px">{d.doneDefault}</p>
+    <button class="btn btn-secondary" style="margin-top:22px" id="dl-done-close">{t.common.close}</button>
   </div>
 </dialog>
 
-<script is:inline define:vars={{ resources }}>window.__EE_RESOURCES = resources;</script>
+<script type="application/json" id="i18n-download" set:html={scriptJson(strings)} />
 <script>
   import { submitLead, isEmail } from '../lib/leads';
+  const S = JSON.parse(document.getElementById('i18n-download')!.textContent!) as Record<string, string> & { resources: { id: string; title: string }[] };
   const modal = document.getElementById('download-modal') as HTMLDialogElement;
   const form = document.getElementById('dl-form') as HTMLFormElement;
   const email = document.getElementById('dl-email') as HTMLInputElement;
@@ -42,8 +48,7 @@ import { resources, site } from '../data/site';
     const t = (e.target as HTMLElement).closest<HTMLElement>('[data-download]');
     if (!t) return;
     e.preventDefault();
-    const list = (window as any).__EE_RESOURCES as { id: string; title: string }[];
-    const r = list.find((x) => x.id === t.dataset.download) ?? { id: t.dataset.download!, title: t.dataset.title ?? 'Resource' };
+    const r = S.resources.find((x) => x.id === t.dataset.download) ?? { id: t.dataset.download!, title: t.dataset.title ?? S.fallbackTitle };
     current = r;
     document.getElementById('dl-title')!.textContent = r.title;
     stepForm.hidden = false; stepDone.hidden = true; err.textContent = ''; email.removeAttribute('aria-invalid');
@@ -55,24 +60,22 @@ import { resources, site } from '../data/site';
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!isEmail(email.value)) { email.setAttribute('aria-invalid', 'true'); err.textContent = 'Please enter a valid business email.'; return; }
+    if (!isEmail(email.value)) { email.setAttribute('aria-invalid', 'true'); err.textContent = S.errEmail; return; }
     email.removeAttribute('aria-invalid'); err.textContent = '';
     const btn = document.getElementById('dl-submit') as HTMLButtonElement;
-    btn.disabled = true; btn.textContent = 'Sending…';
+    btn.disabled = true; btn.textContent = S.sending;
     try {
       const mode = await submitLead(
-        { type: 'download', resource: current.id, email: email.value, company: company.value },
+        { type: 'download', resource: current.id, email: email.value, company: company.value, lang: document.documentElement.lang },
         `Resource request: ${current.title}`,
         `Please send me: ${current.title}\n\nEmail: ${email.value}\nCompany: ${company.value}`,
       );
-      document.getElementById('dl-done-text')!.textContent = mode === 'sent'
-        ? 'The file is on its way. Check your inbox in a few minutes.'
-        : 'Your email app has opened with the request. Just press send.';
+      document.getElementById('dl-done-text')!.textContent = mode === 'sent' ? S.doneSent : S.doneMail;
       stepForm.hidden = true; stepDone.hidden = false;
     } catch {
-      err.textContent = 'Something went wrong. Please try again or email us directly.';
+      err.textContent = S.errSend;
     } finally {
-      btn.disabled = false; btn.textContent = 'Send me the file';
+      btn.disabled = false; btn.textContent = S.submit;
     }
   });
 </script>

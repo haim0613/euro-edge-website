@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import { site } from '../data/site';
+import { img } from '../data/images';
+import { getDict, fmt, lp, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const c = t.company;
+const v = { legalName: site.legalName };
+---
+<Base lang={lang} title={c.title} description={fmt(c.description, v)}>
+  <section class="container intro split">
+    <div>
+      <p class="eyebrow">{c.eyebrow}</p>
+      <h1 class="h1" style="margin-top:18px">{c.h1}</h1>
+      <p class="lead" style="margin-top:22px">{fmt(c.lead, v)}</p>
+      <div class="row" style="margin-top:32px">
+        <a href={lp(lang, '/configure/')} class="btn btn-primary" id="company-cta-quote">{t.common.requestQuote} <Arrow /></a>
+        <a href={`mailto:${site.email}`} class="btn btn-secondary" id="company-cta-mail">{site.email}</a>
+      </div>
+    </div>
+    <div class="media" style="aspect-ratio:4/5"><Image src={img.lab} alt={c.imageAlt} widths={[600, 1000]} sizes="(max-width: 960px) 100vw, 560px" style="object-position:30% 50%" loading="eager" /></div>
+  </section>
+
+  <section class="container" style="padding-bottom:var(--section)">
+    <div class="grid grid-4">
+      {c.pillars.map((p, i) => (
+        <div class={`panel panel-pad reveal reveal-d${i}`}><span class="mono n">{String(i + 1).padStart(2, '0')}</span><h2 class="h4" style="margin-top:18px">{p[0]}</h2><p class="body-s" style="margin-top:8px">{p[1]}</p></div>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { padding-block: clamp(80px, 10vw, 128px) var(--section); }
+  .n { font-size: 12px; color: var(--accent); }
+</style>
