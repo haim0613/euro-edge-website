@@ -9,8 +9,8 @@ Built with [Astro](https://astro.build) (static output) and vanilla CSS. Images 
 | Route | Purpose |
 |---|---|
 | `/` | Cinematic hero, film storyboard, before/after consolidation, platform, applications, comparison, QA proof, FAQ |
-| `/compute/` | Rugged Compute: interactive 3D exploded view, tiered spec table, gated downloads |
-| `/duo/` | EuroEdge Duo: interactive solo/cluster & failover simulator, SYNC-LINK modes, Twin-Cluster software, specs, downloads |
+| `/compute/` | Rugged Compute: interactive 3D exploded view (centered/responsive Z-stack in `ExplodedView.astro`), tiered spec table, gated downloads |
+| `/duo/` | EuroEdge Duo (`105 × 85 mm`, `LTC4359` 100 V power front-end, `ISO1430/ISO1410`): interactive solo/cluster & failover simulator, SYNC-LINK modes, Twin-Cluster software, specs, downloads |
 | `/switch/` | Multi-Comm & Power Switch: interactive link-bonding and remote power-cycle demos |
 | `/applications/` | UAV, USV, UGV and industrial use cases (anchors `#uav`, `#usv`, `#ugv`, `#industrial`) |
 | `/customization/` | Core platform + fast customization offer and 6-week timeline |

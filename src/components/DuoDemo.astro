@@ -118,7 +118,7 @@ const d = getDict(lang).duoDemo;
 
     let s = '';
     if (isSolo) {
-      s += nodeCard(210, 44, 280, 128, D.nodeA, D.statusActive, '100 × 80 mm · 20–30 W', '≤ 157 TOPS · 2× FPV + 2× GMSL2/MIPI', 'ok');
+      s += nodeCard(210, 44, 280, 128, D.nodeA, D.statusActive, '105 × 85 mm · 20–30 W', '≤ 157 TOPS · 2× FPV + 2× GMSL2/MIPI', 'ok');
       s += `<path d="M350 172 L 350 220" stroke="${C.ok}" stroke-width="2.5" class="duo-flow"/>`;
       s += `<rect x="170" y="220" width="360" height="48" rx="12" fill="${C.box}" stroke="${C.line}"/>`;
       s += `<text x="350" y="242" text-anchor="middle" fill="${C.text}" font-size="12.5" font-weight="600" font-family="Inter, sans-serif">4× GbE · 2× CAN-FD · 2× RS-485 · USB 3.0</text>`;
@@ -137,8 +137,8 @@ const d = getDict(lang).duoDemo;
       s += `<text x="350" y="100" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600" font-family="JetBrains Mono, monospace">${esc(D.syncLabel)}</text>`;
       s += `<text x="350" y="117" text-anchor="middle" fill="${faulted ? C.bad : '#ffb27a'}" font-size="10" font-family="Inter, sans-serif">${esc(D.syncSub)}</text>`;
 
-      s += nodeCard(24, 34, 244, 134, D.nodeA, aStatus, '100 × 80 mm · Orin Nano / NX', '2× FPV · 2× GMSL2/MIPI · 4× GbE', aTone, faulted);
-      s += nodeCard(432, 34, 244, 134, D.nodeB, bStatus, '100 × 80 mm · Orin Nano / NX', '2× FPV · 2× GMSL2/MIPI · 4× GbE', bTone, false);
+      s += nodeCard(24, 34, 244, 134, D.nodeA, aStatus, '105 × 85 mm · Orin Nano / NX', '2× FPV · 2× GMSL2/MIPI · 4× GbE', aTone, faulted);
+      s += nodeCard(432, 34, 244, 134, D.nodeB, bStatus, '105 × 85 mm · Orin Nano / NX', '2× FPV · 2× GMSL2/MIPI · 4× GbE', bTone, false);
 
       // Paths down to Virtual IP / unified fabric bar
       const aPathOk = !faulted;

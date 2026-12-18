@@ -3,15 +3,17 @@
 **Build:** 45 static pages (11 pages × English, Polish, German, Ukrainian + 404), built with no errors; `astro check` reports 0 errors.
 
 ## What's new in this release
-- Added **EuroEdge Duo** product page (`/duo/`, `/pl/duo/`, `/de/duo/`, `/uk/duo/`) with interactive Solo / Active-Standby / Active-Active & fault-failover simulator (`DuoDemo.astro`), SYNC-LINK & Twin Bridge overview, Twin-Cluster software stack, security pillars, solo vs. paired specification tabs, and gated downloads.
+- Added **EuroEdge Duo** product page (`/duo/`, `/pl/duo/`, `/de/duo/`, `/uk/duo/`) synced to the locked **v2.0** public specifications (`105 × 85 mm`, Analog Devices `LTC4359` 80 V op / 100 V surge-coordinated OR-ing, `ISO1430 / ISO1410` RS-485, automatic Orin Nano/NX rail selection), with interactive Solo / Active-Standby / Active-Active & fault-failover simulator (`DuoDemo.astro`), SYNC-LINK & Twin Bridge overview, Twin-Cluster software stack, security pillars, solo vs. paired specification tabs, and gated downloads.
+- Fixed the interactive 3D hardware exploded view (`src/components/ExplodedView.astro` on `/compute/` across EN/PL/DE/UA and the standalone prototype) so all 6 layers remain centered/lowered inside the viewport at both 70% auto-explode and 100% max explode across desktop and mobile screens.
 - Updated homepage platform showcase to 4 cards (adding `EuroEdge Duo` with **Quote on request**) and added `Duo` to desktop, mobile, and footer navigation across all 4 languages.
 - Added 3 gated engineering downloads (`ds-duo`, `step-duo`, `guide-sync-link`) on `/duo/` and `/resources/`.
 - Extended `/configure/` with a platform architecture selector (`Rugged Compute` vs. `EuroEdge Duo`), Duo mode/tier/camera/Twin Bridge options (`?product=duo`, `?mode=cluster`), and sequential section numbering.
 - Added AI concept hardware render `src/assets/img/duo.jpg` (registered in `src/data/images.ts`).
 
 ## Files (Google Drive)
-- **euro-edge-site.zip**: the ready-to-host build (the contents of `dist/`). Upload it as is to any web server or static host, replacing the previous build.
-- **euro-edge-source.zip**: the editable source (Astro 7.5.1, vanilla CSS).
+- **euro-edge-site.zip**: the complete ready-to-host build (all of `dist/`). Unzip over the web root to deploy cleanly with matching `/_astro/*` asset hashes.
+- **euro-edge-source.zip**: the complete editable Astro `7.5.1` source (vanilla CSS).
+- **euro-edge-new-pages-and-fixes.zip**: developer delta package containing only the new/updated source files, git diff patch, freshly built updated pages (`duo`, `compute`, `configure`, `resources`, home, and `_astro/*`), and the fixed standalone HTML prototype.
 
 ## Languages
 | Language | URL prefix | Example |
