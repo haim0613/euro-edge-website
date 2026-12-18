@@ -62,10 +62,10 @@ const nav = navItems.map((n) => ({ href: lp(lang, n.href), label: t.nav[n.key], 
     transition: border-color .3s, background .3s;
   }
   .site-header.scrolled { border-color: var(--line); background: hsl(215 22% 4% / .88); }
-  .bar { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; letter-spacing: .16em; font-size: 15px; }
-  .desktop-nav { display: flex; gap: 28px; }
-  .nav-link { font-size: 14px; color: var(--text-2); position: relative; padding: 6px 0; transition: color .2s; }
+  .bar { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; letter-spacing: .16em; font-size: 15px; white-space: nowrap; }
+  .desktop-nav { display: flex; gap: 24px; }
+  .nav-link { font-size: 14px; color: var(--text-2); position: relative; padding: 6px 0; white-space: nowrap; transition: color .2s; }
   .nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
   .nav-link:hover { color: var(--text); }
   .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
@@ -92,11 +92,11 @@ const nav = navItems.map((n) => ({ href: lp(lang, n.href), label: t.nav[n.key], 
   .lang-list .mono { font-size: 11px; width: 20px; color: var(--muted); }
   .lang-row { display: flex; gap: 8px; padding: 16px 0 4px; }
   .lang-row .chip.on { border-color: var(--accent); color: var(--text); }
-  @media (max-width: 1080px) {
+  @media (max-width: 1120px) {
     .desktop-nav { display: none; }
     .menu-btn { display: block; }
   }
-  @media (max-width: 1240px) and (min-width: 1081px) { .desktop-nav { gap: 20px; } }
+  @media (max-width: 1280px) and (min-width: 1121px) { .desktop-nav { gap: 16px; } .nav-link { font-size: 13.5px; } }
 </style>
 
 <script>

@@ -16,9 +16,10 @@ const l = (p: string) => lp(lang, p);
 const eur = makeEur(langMeta[lang].intl);
 
 const productMeta = [
-  { href: l('/compute/'), price: pricing.nano, image: img.heroModule, pos: '68% 50%' },
-  { href: l('/switch/'), price: pricing.switch, image: img.stack, pos: '50% 22%' },
-  { href: l('/configure/?stack=1'), price: pricing.nano + pricing.switch, image: img.stack, pos: '50% 60%' },
+  { href: l('/compute/'), price: pricing.nano as number | null, image: img.heroModule, pos: '68% 50%' },
+  { href: l('/duo/'), price: null as number | null, image: img.duo, pos: '62% 50%' },
+  { href: l('/switch/'), price: pricing.switch as number | null, image: img.stack, pos: '50% 22%' },
+  { href: l('/configure/?stack=1'), price: (pricing.nano + pricing.switch) as number | null, image: img.stack, pos: '50% 60%' },
 ];
 const products = h.products.map((p, i) => ({ ...p, ...productMeta[i] }));
 ---
@@ -77,7 +78,7 @@ const products = h.products.map((p, i) => ({ ...p, ...productMeta[i] }));
       <div><p class="eyebrow">{h.platformEyebrow}</p><h2 class="h2" style="margin-top:16px">{h.platformTitle}</h2></div>
       <a href={l('/configure/')} class="btn btn-secondary">{h.platformCta} <Arrow /></a>
     </div>
-    <div class="grid grid-3">
+    <div class="grid grid-4">
       {products.map((p, i) => (
         <a href={p.href} class={`product panel reveal reveal-d${i}`}>
           <div class="media product-media"><Image src={p.image} alt="" widths={[500, 800]} sizes="(max-width: 620px) 100vw, 400px" style={`object-position:${p.pos}`} /></div>
@@ -85,7 +86,12 @@ const products = h.products.map((p, i) => ({ ...p, ...productMeta[i] }));
             <p class="eyebrow">{p.tag}</p>
             <h3 class="h3" style="margin-top:12px">{p.title}</h3>
             <p class="body-s" style="margin-top:8px">{p.text}</p>
-            <div class="product-foot"><span>{t.common.from} <strong>{eur(p.price)}</strong> <span class="muted">{t.common.exclVat}</span></span><span class="go"><Arrow /></span></div>
+            <div class="product-foot">
+              {p.price != null
+                ? <span>{t.common.from} <strong>{eur(p.price)}</strong> <span class="muted">{t.common.exclVat}</span></span>
+                : <span><strong>{t.common.quoteOnRequest}</strong></span>}
+              <span class="go"><Arrow /></span>
+            </div>
           </div>
         </a>
       ))}

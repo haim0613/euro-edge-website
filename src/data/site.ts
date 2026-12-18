@@ -33,6 +33,7 @@ export const eur = (n: number) => '€' + Math.round(n).toLocaleString('en-US');
 /** Navigation order (labels come from the dictionary `nav` section). */
 export const navItems = [
   { href: '/compute/', key: 'compute' },
+  { href: '/duo/', key: 'duo' },
   { href: '/switch/', key: 'switch' },
   { href: '/applications/', key: 'applications' },
   { href: '/customization/', key: 'customization' },

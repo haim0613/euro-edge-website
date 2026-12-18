@@ -1,22 +1,29 @@
 # Euro EDGE Website — Developer Handover
 
-**Build:** 41 static pages (10 pages × English, Polish, German, Ukrainian + 404), built with no errors; `astro check` reports 0 errors.
+**Build:** 45 static pages (11 pages × English, Polish, German, Ukrainian + 404), built with no errors; `astro check` reports 0 errors.
+
+## What's new in this release
+- Added **EuroEdge Duo** product page (`/duo/`, `/pl/duo/`, `/de/duo/`, `/uk/duo/`) with interactive Solo / Active-Standby / Active-Active & fault-failover simulator (`DuoDemo.astro`), SYNC-LINK & Twin Bridge overview, Twin-Cluster software stack, security pillars, solo vs. paired specification tabs, and gated downloads.
+- Updated homepage platform showcase to 4 cards (adding `EuroEdge Duo` with **Quote on request**) and added `Duo` to desktop, mobile, and footer navigation across all 4 languages.
+- Added 3 gated engineering downloads (`ds-duo`, `step-duo`, `guide-sync-link`) on `/duo/` and `/resources/`.
+- Extended `/configure/` with a platform architecture selector (`Rugged Compute` vs. `EuroEdge Duo`), Duo mode/tier/camera/Twin Bridge options (`?product=duo`, `?mode=cluster`), and sequential section numbering.
+- Added AI concept hardware render `src/assets/img/duo.jpg` (registered in `src/data/images.ts`).
 
 ## Files (Google Drive)
-- **euro-edge-site.zip**: the ready-to-host build (the contents of `dist/`). Upload it as is to any web server or static host.
+- **euro-edge-site.zip**: the ready-to-host build (the contents of `dist/`). Upload it as is to any web server or static host, replacing the previous build.
 - **euro-edge-source.zip**: the editable source (Astro 7.5.1, vanilla CSS).
 
 ## Languages
 | Language | URL prefix | Example |
 |---|---|---|
-| English | none | `/compute/` |
-| Polish | `/pl/` | `/pl/compute/` |
-| German | `/de/` | `/de/compute/` |
-| Ukrainian | `/uk/` | `/uk/compute/` |
+| English | none | `/compute/`, `/duo/` |
+| Polish | `/pl/` | `/pl/compute/`, `/pl/duo/` |
+| German | `/de/` | `/de/compute/`, `/de/duo/` |
+| Ukrainian | `/uk/` | `/uk/compute/`, `/uk/duo/` |
 
 - The header has a language switcher (dropdown on desktop, chips in the mobile menu) that keeps the visitor on the same page.
 - Each page sets `<html lang>`, `og:locale` and `hreflang` alternates (plus `x-default` → English).
-- Prices are formatted per language (en-IE, pl-PL, de-DE, uk-UA). Prices themselves are the same everywhere.
+- Prices are formatted per language (en-IE, pl-PL, de-DE, uk-UA). EuroEdge Duo currently displays localized **Quote on request** across cards, specs, and configurator.
 - No server-side language redirect is needed. If you add one (Accept-Language), make it a suggestion, never a forced redirect, so search engines can still reach every version.
 
 ## Stack
@@ -38,7 +45,7 @@
 | Variable | Default | Purpose |
 |---|---|---|
 | `PUBLIC_LEAD_ENDPOINT` | empty | URL that receives quote and download forms as JSON POST. If empty, the forms open an email to the sales address instead. |
-| `PUBLIC_NOINDEX` | `true` | Hides the site from search engines. Set it to `false` **only after** the UPRP and EUIPO filings. |
+| `PUBLIC_NOINDEX` | `true` | Hides the site from search engines. Set it to `false` **only after** the UPRP and EUIPO filings (48-hour novelty gate). |
 
 `.env.example` is included in the source.
 
@@ -54,10 +61,11 @@
 |---|---|
 | All text (per language) | `src/i18n/en.ts` (master), `pl.ts`, `de.ts`, `uk.ts` |
 | Prices, contact email, company name, domain | `src/data/site.ts` |
-| Images | `src/assets/img/*.jpg` (registry in `src/data/images.ts`) |
+| Images (including `duo.jpg` concept image) | `src/assets/img/*.jpg` (registry in `src/data/images.ts`) |
 | Colours, fonts, spacing | `src/styles/global.css` |
 | Form submission logic | `src/lib/leads.ts` |
-| Page layouts (shared by all languages) | `src/views/*.astro` |
+| Page layouts (shared by all languages) | `src/views/*.astro` (`Duo.astro`, `Configure.astro`, etc.) |
+| Interactive components | `src/components/*.astro` (`DuoDemo.astro`, `SwitchDemos.astro`, `ExplodedView.astro`) |
 | Routes (thin wrappers) | `src/pages/*.astro` (EN), `src/pages/[lang]/*.astro` (PL/DE/UA) |
 
 ## Lead endpoint payload
@@ -65,23 +73,25 @@ Forms POST JSON (`Content-Type: application/json`). Any non-2xx response is show
 - Every request includes `page`, `submittedAt` and `lang` (`en`, `pl`, `de` or `uk`).
 - Option values (country, industry, timing, platform, `leadTime`) are always sent **in English**, whatever the page language, so CRM fields stay consistent. Only the labels shown to visitors are translated.
 - With no endpoint configured, the pre-filled email to sales is in English and states the website language.
-- `type: "quote"`: name, company, email, phone, country, industry, target delivery (`when`), intended use (`use`), `config` (platform, connectors, switch, quantity, customisation), `indicativeTotal`, `leadTime`.
-- `type: "download"`: `resource` (datasheet id), `email`, `company`.
+- `type: "quote"`: includes `product` (`"compute"` or `"duo"`), name, company, email, phone, country, industry, target delivery (`when`), intended use (`use`), `config`, `indicativeTotal`, and `leadTime`.
+  - When `product === "compute"`: `config` contains `{ plat, conn, sw, qty, custom }`, numeric `indicativeTotal` in EUR, and `leadTime` (`"3 weeks"`..`"6 weeks"`).
+  - When `product === "duo"`: `config` contains `{ duoMode, duoTier, duoCam, twinBridge, conn, sw, qty, custom }`, `indicativeTotal: null`, and `leadTime: "Confirmed with quote"`.
+- `type: "download"`: `resource` (`ds-compute`, `ds-switch`, `step-compute`, `guide-integration`, `guide-bsp`, `cert-pack`, `ds-duo`, `step-duo`, `guide-sync-link`), `email`, `company`.
 
-Any CRM webhook or form handler that accepts JSON will work, for example HubSpot, Pipedrive, Make/Zapier or Formspree. Add an auto-reply that sends the requested datasheet; use `lang` to reply in the visitor's language.
+Any CRM webhook or form handler that accepts JSON will work, for example HubSpot, Pipedrive, Make/Zapier or Formspree. Add an auto-reply that sends the requested datasheet (including the three new Duo files); use `lang` to reply in the visitor's language.
 
 ## Translation notes (for native-speaker review)
 The PL, DE and UA texts are complete but machine-assisted. Please have a native speaker review them, especially the privacy notice. Deliberate choices:
-- **German:** "Resources" is "Downloads" in the nav; industrial "elevators" are translated as "Getreidesilos" (grain elevators); formal "Sie".
-- **Polish:** formal register; "netto" for prices excl. VAT; "RODO" and "Prezes UODO" in the privacy notice.
-- **Ukrainian:** product names kept in Latin script; the "Industrial" tag is "Промисловість"; watchdog is "сторожовий таймер".
-- Product names, part numbers and standards (Euro EDGE, Jetson Orin, IP67, MIL-STD-810H) are not translated.
+- **German:** "Resources" is "Downloads" in the nav; industrial "elevators" are translated as "Getreidesilos" (grain elevators); "Quote on request" is "Angebot auf Anfrage"; formal "Sie".
+- **Polish:** formal register; "netto" for prices excl. VAT; "RODO" and "Prezes UODO" in the privacy notice; "Quote on request" is "Wycena indywidualna".
+- **Ukrainian:** product names kept in Latin script (`EuroEdge Duo`, `SYNC-LINK`, `Twin Bridge`, `Jetson Orin`); the "Industrial" tag is "Промисловість"; watchdog is "сторожовий таймер"; "Quote on request" is "Ціна за запитом".
+- Product names, part numbers and standards (Euro EDGE, EuroEdge Duo, Jetson Orin, SYNC-LINK, IP67/IP68, MIL-STD-810H) are not translated.
 
 ## Before go-live
-- [ ] Replace the AI concept images with real renders and photos.
+- [ ] Replace the AI concept images (including `src/assets/img/duo.jpg`) with real renders and photos.
 - [ ] Replace the placeholder email `sales@euro-edge.eu`, the domain and the company details (KRS, NIP, address).
 - [ ] Have a lawyer review the privacy notice (`/privacy/`, currently a draft).
-- [ ] Confirm prices, lead times and test claims.
-- [ ] Connect `PUBLIC_LEAD_ENDPOINT` and test one quote end to end.
-- [ ] Keep `PUBLIC_NOINDEX=true` until the IP filings are made; password-protect any public preview before then.
-- [ ] Native-speaker review of the PL, DE and UA texts (especially `/xx/privacy/`).
+- [ ] Confirm prices (including setting EuroEdge Duo public retail pricing once locked), lead times and test claims.
+- [ ] Connect `PUBLIC_LEAD_ENDPOINT` and test both Rugged Compute and EuroEdge Duo quote payloads plus Duo download IDs end to end.
+- [ ] Keep `PUBLIC_NOINDEX=true` until the EUIPO/UPRP IP filings are lodged (48-hour novelty gate); password-protect any public preview before then.
+- [ ] Native-speaker review of the PL, DE and UA texts (especially `/xx/privacy/` and `/xx/duo/`).

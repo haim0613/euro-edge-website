@@ -35,29 +35,65 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
           <p class="lead" style="margin-top:16px">{c.lead}</p>
         </header>
 
-        <fieldset class="group">
-          <legend class="h4"><span class="mono gi">1</span> {c.tier}</legend>
+        <fieldset class="group" id="grp-product">
+          <legend class="h4"><span class="mono gi">1</span> {c.productLabel}</legend>
+          <div class="opts two">
+            <button type="button" class="opt" data-product="compute" id="opt-prod-compute"><span class="opt-top"><strong>{c.prodCompute}</strong></span><span class="body-s">{c.prodComputeDesc}</span></button>
+            <button type="button" class="opt" data-product="duo" id="opt-prod-duo"><span class="opt-top"><strong>{c.prodDuo}</strong></span><span class="body-s">{c.prodDuoDesc}</span></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="group" id="grp-compute-tier">
+          <legend class="h4"><span class="mono gi">2</span> {c.tier}</legend>
           <div class="opts two">
             <button type="button" class="opt" data-plat="nano" id="opt-nano"><span class="opt-top"><strong>Orin Nano 8GB</strong><span class="tnum">{eur(pricing.nano)}</span></span><span class="body-s">{c.nanoDesc}</span></button>
             <button type="button" class="opt" data-plat="nx" id="opt-nx"><span class="opt-top"><strong>Orin NX 16GB</strong><span class="tnum">{eur(pricing.nx)}</span></span><span class="body-s">{c.nxDesc}</span></button>
           </div>
         </fieldset>
 
-        <fieldset class="group">
-          <legend class="h4"><span class="mono gi">2</span> {c.connectors}</legend>
+        <fieldset class="group" id="grp-duo-mode" hidden>
+          <legend class="h4"><span class="mono gi">2</span> {c.duoMode}</legend>
           <div class="opts two">
-            <button type="button" class="opt" data-conn="m12" id="opt-m12"><span class="opt-top"><strong>{c.m12}</strong><span class="muted">{c.included}</span></span><span class="body-s">{c.m12Desc}</span></button>
-            <button type="button" class="opt" data-conn="mil" id="opt-mil"><span class="opt-top"><strong>{c.mil}</strong><span class="tnum">+{eur(pricing.milConnectors)}</span></span><span class="body-s">{c.milDesc}</span></button>
+            <button type="button" class="opt" data-duo-mode="solo" id="opt-duo-solo"><span class="opt-top"><strong>{c.duoSolo}</strong></span><span class="body-s">{c.duoSoloDesc}</span></button>
+            <button type="button" class="opt" data-duo-mode="cluster" id="opt-duo-cluster"><span class="opt-top"><strong>{c.duoCluster}</strong></span><span class="body-s">{c.duoClusterDesc}</span></button>
           </div>
         </fieldset>
 
-        <fieldset class="group">
-          <legend class="h4"><span class="mono gi">3</span> {c.addon}</legend>
-          <button type="button" class="opt" id="opt-switch" aria-pressed="false"><span class="opt-top"><strong>{c.switchName}</strong><span class="tnum">+{eur(pricing.switch)}</span></span><span class="body-s">{c.switchDesc}</span></button>
+        <fieldset class="group" id="grp-duo-tier" hidden>
+          <legend class="h4"><span class="mono gi">3</span> {c.duoTier}</legend>
+          <div class="opts three">
+            <button type="button" class="opt" data-duo-tier="nano" id="opt-duo-nano"><span class="opt-top"><strong>Orin Nano 8GB</strong></span><span class="body-s">{c.duoNanoDesc}</span></button>
+            <button type="button" class="opt" data-duo-tier="nx8" id="opt-duo-nx8"><span class="opt-top"><strong>Orin NX 8GB</strong></span><span class="body-s">{c.duoNx8Desc}</span></button>
+            <button type="button" class="opt" data-duo-tier="nx16" id="opt-duo-nx16"><span class="opt-top"><strong>Orin NX 16GB</strong></span><span class="body-s">{c.duoNx16Desc}</span></button>
+          </div>
         </fieldset>
 
-        <fieldset class="group">
-          <legend class="h4"><span class="mono gi">4</span> {c.quantity}</legend>
+        <fieldset class="group" id="grp-duo-cam" hidden>
+          <legend class="h4"><span class="mono gi">4</span> {c.duoCam}</legend>
+          <div class="opts two">
+            <button type="button" class="opt" data-duo-cam="std" id="opt-duo-cam-std"><span class="opt-top"><strong>{c.duoCamStd}</strong></span><span class="body-s">{c.duoCamStdDesc}</span></button>
+            <button type="button" class="opt" data-duo-cam="max" id="opt-duo-cam-max"><span class="opt-top"><strong>{c.duoCamMax}</strong></span><span class="body-s">{c.duoCamMaxDesc}</span></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="group" id="grp-conn">
+          <legend class="h4"><span class="mono gi">3</span> {c.connectors}</legend>
+          <div class="opts two">
+            <button type="button" class="opt" data-conn="m12" id="opt-m12"><span class="opt-top"><strong>{c.m12}</strong><span class="muted">{c.included}</span></span><span class="body-s">{c.m12Desc}</span></button>
+            <button type="button" class="opt" data-conn="mil" id="opt-mil"><span class="opt-top"><strong>{c.mil}</strong><span class="tnum price-tag">+{eur(pricing.milConnectors)}</span></span><span class="body-s">{c.milDesc}</span></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="group" id="grp-addon">
+          <legend class="h4"><span class="mono gi">4</span> {c.addon}</legend>
+          <div class="opts">
+            <button type="button" class="opt" id="opt-switch" aria-pressed="false"><span class="opt-top"><strong>{c.switchName}</strong><span class="tnum price-tag">+{eur(pricing.switch)}</span></span><span class="body-s">{c.switchDesc}</span></button>
+            <button type="button" class="opt" id="opt-twin-bridge" aria-pressed="false" hidden><span class="opt-top"><strong>{c.twinBridgeName}</strong></span><span class="body-s">{c.twinBridgeDesc}</span></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="group" id="grp-qty">
+          <legend class="h4"><span class="mono gi">5</span> {c.quantity}</legend>
           <div class="panel panel-pad">
             <div class="qty-row">
               <label for="qty" class="sr-only">{c.quantity}</label>
@@ -69,26 +105,27 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
                 <button type="button" class="chip preset" data-qty={q} id={`qty-${q}`}>{q} · {c.presets[k]}</button>
               ))}
             </div>
-            <p class="body-s" style="margin:14px 0 0">{c.volumeNote}</p>
+            <p class="body-s" id="volume-note" style="margin:14px 0 0">{c.volumeNote}</p>
           </div>
         </fieldset>
 
-        <fieldset class="group">
-          <legend class="h4"><span class="mono gi">5</span> {c.customization}</legend>
-          <button type="button" class="opt" id="opt-custom" aria-pressed="false"><span class="opt-top"><strong>{c.customName}</strong><span class="tnum">{eur(pricing.nre)} {c.nre}</span></span><span class="body-s" id="custom-note"></span></button>
+        <fieldset class="group" id="grp-custom">
+          <legend class="h4"><span class="mono gi">6</span> {c.customization}</legend>
+          <button type="button" class="opt" id="opt-custom" aria-pressed="false"><span class="opt-top"><strong>{c.customName}</strong><span class="tnum price-tag">{eur(pricing.nre)} {c.nre}</span></span><span class="body-s" id="custom-note"></span></button>
         </fieldset>
       </div>
 
       <aside class="summary panel" aria-label={c.summaryAria}>
         <div class="sum-media media">
           <Image src={img.heroModule} alt="" widths={[500, 800]} sizes="400px" id="sum-img-compute" style="object-position:70% 50%" />
+          <Image src={img.duo} alt="" widths={[500, 800]} sizes="400px" id="sum-img-duo" hidden style="object-position:62% 50%" />
           <Image src={img.stack} alt="" widths={[500, 800]} sizes="400px" id="sum-img-stack" hidden />
         </div>
         <div class="sum-body">
           <p class="eyebrow" id="sum-type">{c.live.typeEvaluation}</p>
           <h2 class="h3" id="sum-title" style="margin-top:10px">{c.live.titleCompute}</h2>
           <dl class="sum-lines" id="sum-lines"></dl>
-          <div class="sum-total"><span class="body-s">{c.indicativeTotal}<br />{t.common.exclVat}</span><strong class="tnum" id="sum-total">—</strong></div>
+          <div class="sum-total"><span class="body-s">{c.indicativeTotal}<span id="sum-vat-note"><br />{t.common.exclVat}</span></span><strong class="tnum" id="sum-total">—</strong></div>
           <p class="lead-time"><span class="dot"></span> {c.leadTime}: <strong id="sum-lead">{c.live.lead3}</strong></p>
           <button class="btn btn-primary btn-block" id="to-step-2">{c.continue} <Arrow /></button>
           <p class="body-s small">{c.noPayment}</p>
@@ -164,15 +201,39 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
   import { pricing, eur as eurEn } from '../data/site';
   import { submitLead, isEmail } from '../lib/leads';
 
-  type Cfg = { plat: 'nano' | 'nx'; conn: 'm12' | 'mil'; sw: boolean; qty: number; custom: boolean };
+  type Cfg = {
+    product: 'compute' | 'duo';
+    plat: 'nano' | 'nx';
+    duoMode: 'solo' | 'cluster';
+    duoTier: 'nano' | 'nx8' | 'nx16';
+    duoCam: 'std' | 'max';
+    twinBridge: boolean;
+    conn: 'm12' | 'mil';
+    sw: boolean;
+    qty: number;
+    custom: boolean;
+  };
   const L = JSON.parse(document.getElementById('i18n-configure')!.textContent!) as Record<string, string>;
   const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k]));
   const nf = new Intl.NumberFormat(L.intl, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
   const eur = (n: number) => nf.format(Math.round(n));
-  const cfg: Cfg = { plat: 'nx', conn: 'm12', sw: false, qty: 1, custom: false };
+  const cfg: Cfg = {
+    product: 'compute',
+    plat: 'nx',
+    duoMode: 'solo',
+    duoTier: 'nx16',
+    duoCam: 'std',
+    twinBridge: false,
+    conn: 'm12',
+    sw: false,
+    qty: 1,
+    custom: false,
+  };
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
   const params = new URLSearchParams(location.search);
+  if (params.get('product') === 'duo') cfg.product = 'duo';
+  if (params.get('mode') === 'cluster') cfg.duoMode = 'cluster';
   if (params.get('stack')) cfg.sw = true;
   if (params.get('custom')) { cfg.qty = 25; cfg.custom = true; }
 
@@ -187,8 +248,23 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
     return { unit, disc, hw, nre, total: hw + nre, lead: L[leadKey], leadEn, type };
   }
   const platName = () => (cfg.plat === 'nx' ? 'Orin NX 16GB' : 'Orin Nano 8GB');
+  const duoTierName = () => (cfg.duoTier === 'nx16' ? 'Orin NX 16GB' : cfg.duoTier === 'nx8' ? 'Orin NX 8GB' : 'Orin Nano 8GB');
+  const duoTierShort = () => (cfg.duoTier === 'nx16' ? 'NX 16GB' : cfg.duoTier === 'nx8' ? 'NX 8GB' : 'Nano 8GB');
+
   function linesHtml(c: ReturnType<typeof calc>) {
     const row = (k: string, v: string, cls = '') => `<div class="${cls}"><dt>${k}</dt><dd class="tnum">${v}</dd></div>`;
+    if (cfg.product === 'duo') {
+      let h = row(L.lineMode, cfg.duoMode === 'cluster' ? L.valCluster : L.valSolo);
+      h += row(L.lineCompute, duoTierName());
+      h += row(L.lineCam, cfg.duoCam === 'max' ? L.valCamMax : L.valCamStd);
+      if (cfg.duoMode === 'cluster') h += row(L.lineSyncCable, L.includedLabel);
+      if (cfg.conn === 'mil') h += row(L.lineMil, L.includedLabel);
+      if (cfg.sw) h += row(L.lineSwitch, '+');
+      if (cfg.duoMode === 'cluster' && cfg.twinBridge) h += row(L.lineTwinBridge, '+');
+      h += row(L.lineQty, `× ${cfg.qty}`);
+      if (cfg.custom) h += row(L.lineNre, L.quoteOnRequest);
+      return h;
+    }
     let h = row(`${L.lineCompute} · ${platName()}`, eur(pricing[cfg.plat]));
     if (cfg.conn === 'mil') h += row(L.lineMil, eur(pricing.milConnectors));
     if (cfg.sw) h += row(L.lineSwitch, eur(pricing.switch));
@@ -197,9 +273,29 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
     if (c.nre) h += row(L.lineNre, eur(c.nre));
     return h;
   }
+
   /** Summary for the sales team: always English. */
   function summaryText(c: ReturnType<typeof calc>) {
+    if (cfg.product === 'duo') {
+      const lines = [
+        'Product: EuroEdge Duo',
+        `Deployment mode: ${cfg.duoMode === 'cluster' ? '2x Paired Twin-Cluster' : '1x Solo Compact Node'}`,
+        `Compute (per node): ${duoTierName()}`,
+        `Cameras: ${cfg.duoCam === 'max' ? 'Universal Max (MAX96724R GMSL2 PoC)' : 'Standard Analog + Direct CSI-2 (DNI GMSL2)'}`,
+        `Connectors: ${cfg.conn === 'mil' ? 'MIL-circular' : 'M12'}`,
+        `Multi-Comm Switch: ${cfg.sw ? 'yes' : 'no'}`,
+      ];
+      if (cfg.duoMode === 'cluster') lines.push(`Twin Bridge Coupler: ${cfg.twinBridge ? 'yes' : 'no'}`);
+      lines.push(
+        `Quantity: ${cfg.qty}`,
+        `Customization: ${cfg.custom ? 'yes (NRE)' : 'no'}`,
+        'Pricing: Quote on request · lead time Confirmed with quote',
+        `Website language: ${document.documentElement.lang}`,
+      );
+      return lines.join('\n');
+    }
     return [
+      'Product: Rugged Compute',
       `Compute: ${platName()}`,
       `Connectors: ${cfg.conn === 'mil' ? 'MIL-circular' : 'M12'}`,
       `Multi-Comm Switch: ${cfg.sw ? 'yes' : 'no'}`,
@@ -211,9 +307,33 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
   }
 
   function render() {
+    const isDuo = cfg.product === 'duo';
+    if (cfg.duoMode !== 'cluster') cfg.twinBridge = false;
+
+    $('grp-compute-tier').hidden = isDuo;
+    $('grp-duo-mode').hidden = !isDuo;
+    $('grp-duo-tier').hidden = !isDuo;
+    $('grp-duo-cam').hidden = !isDuo;
+    $('opt-twin-bridge').hidden = !(isDuo && cfg.duoMode === 'cluster');
+    $('volume-note').hidden = isDuo;
+    $('sum-vat-note').hidden = isDuo;
+    document.querySelectorAll<HTMLElement>('.price-tag').forEach((el) => (el.hidden = isDuo));
+
+    let gi = 0;
+    document.querySelectorAll<HTMLElement>('#step-1 fieldset.group').forEach((fs) => {
+      const badge = fs.querySelector('.gi');
+      if (!fs.hidden && badge) badge.textContent = String(++gi);
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-product]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.product === cfg.product)));
     document.querySelectorAll<HTMLElement>('[data-plat]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.plat === cfg.plat)));
+    document.querySelectorAll<HTMLElement>('[data-duo-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.duoMode === cfg.duoMode)));
+    document.querySelectorAll<HTMLElement>('[data-duo-tier]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.duoTier === cfg.duoTier)));
+    document.querySelectorAll<HTMLElement>('[data-duo-cam]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.duoCam === cfg.duoCam)));
     document.querySelectorAll<HTMLElement>('[data-conn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.conn === cfg.conn)));
     $('opt-switch').setAttribute('aria-pressed', String(cfg.sw));
+    $('opt-twin-bridge').setAttribute('aria-pressed', String(cfg.twinBridge));
+
     const canCustom = cfg.qty >= pricing.customMinQty;
     if (!canCustom) cfg.custom = false;
     const oc = $<HTMLButtonElement>('opt-custom');
@@ -225,17 +345,41 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
     document.querySelectorAll<HTMLElement>('[data-qty]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.qty! === cfg.qty)));
 
     const c = calc();
-    $('sum-type').textContent = c.type;
-    $('sum-title').textContent = `${cfg.sw ? L.titleStack : L.titleCompute} · ${cfg.plat === 'nx' ? 'NX 16GB' : 'Nano 8GB'}`;
-    $('sum-img-compute').hidden = cfg.sw; $('sum-img-stack').hidden = !cfg.sw;
-    $('sum-lines').innerHTML = linesHtml(c); $('sum-lines-2').innerHTML = linesHtml(c);
-    $('sum-total').textContent = eur(c.total); $('sum-total-2').textContent = eur(c.total);
-    $('sum-lead').textContent = c.lead; $('sum-lead-2').textContent = c.lead;
+    $('sum-img-compute').hidden = isDuo || cfg.sw;
+    $('sum-img-duo').hidden = !isDuo || cfg.sw;
+    $('sum-img-stack').hidden = !cfg.sw;
+
+    if (isDuo) {
+      $('sum-type').textContent = cfg.custom ? L.typeCustom : L.typeDuoPilot;
+      $('sum-title').textContent = `${cfg.duoMode === 'cluster' ? L.titleDuoCluster : L.titleDuoSolo} · ${duoTierShort()}`;
+      $('sum-total').textContent = L.quoteOnRequest;
+      $('sum-total-2').textContent = L.quoteOnRequest;
+      $('sum-total').classList.add('text-val');
+      $('sum-total-2').classList.add('text-val');
+      $('sum-lead').textContent = L.leadConfirmed;
+      $('sum-lead-2').textContent = L.leadConfirmed;
+    } else {
+      $('sum-type').textContent = c.type;
+      $('sum-title').textContent = `${cfg.sw ? L.titleStack : L.titleCompute} · ${cfg.plat === 'nx' ? 'NX 16GB' : 'Nano 8GB'}`;
+      $('sum-total').textContent = eur(c.total);
+      $('sum-total-2').textContent = eur(c.total);
+      $('sum-total').classList.remove('text-val');
+      $('sum-total-2').classList.remove('text-val');
+      $('sum-lead').textContent = c.lead;
+      $('sum-lead-2').textContent = c.lead;
+    }
+    $('sum-lines').innerHTML = linesHtml(c);
+    $('sum-lines-2').innerHTML = linesHtml(c);
   }
 
+  document.querySelectorAll<HTMLElement>('[data-product]').forEach((b) => b.addEventListener('click', () => { cfg.product = b.dataset.product as Cfg['product']; render(); }));
   document.querySelectorAll<HTMLElement>('[data-plat]').forEach((b) => b.addEventListener('click', () => { cfg.plat = b.dataset.plat as Cfg['plat']; render(); }));
+  document.querySelectorAll<HTMLElement>('[data-duo-mode]').forEach((b) => b.addEventListener('click', () => { cfg.duoMode = b.dataset.duoMode as Cfg['duoMode']; render(); }));
+  document.querySelectorAll<HTMLElement>('[data-duo-tier]').forEach((b) => b.addEventListener('click', () => { cfg.duoTier = b.dataset.duoTier as Cfg['duoTier']; render(); }));
+  document.querySelectorAll<HTMLElement>('[data-duo-cam]').forEach((b) => b.addEventListener('click', () => { cfg.duoCam = b.dataset.duoCam as Cfg['duoCam']; render(); }));
   document.querySelectorAll<HTMLElement>('[data-conn]').forEach((b) => b.addEventListener('click', () => { cfg.conn = b.dataset.conn as Cfg['conn']; render(); }));
   $('opt-switch').addEventListener('click', () => { cfg.sw = !cfg.sw; render(); });
+  $('opt-twin-bridge').addEventListener('click', () => { if (cfg.duoMode === 'cluster') { cfg.twinBridge = !cfg.twinBridge; render(); } });
   $('opt-custom').addEventListener('click', () => { if (cfg.qty >= pricing.customMinQty) { cfg.custom = !cfg.custom; render(); } });
   $<HTMLInputElement>('qty').addEventListener('input', (e) => { cfg.qty = +(e.target as HTMLInputElement).value; render(); });
   document.querySelectorAll<HTMLElement>('[data-qty]').forEach((b) => b.addEventListener('click', () => { cfg.qty = +b.dataset.qty!; render(); }));
@@ -267,12 +411,38 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
     err.textContent = '';
     const fd = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
     const c = calc();
+    const isDuo = cfg.product === 'duo';
     const btn = $<HTMLButtonElement>('submit-quote');
     btn.disabled = true;
     try {
+      const payload = isDuo
+        ? {
+            type: 'quote' as const,
+            ...fd,
+            product: 'duo',
+            config: {
+              duoMode: cfg.duoMode, duoTier: cfg.duoTier, duoCam: cfg.duoCam,
+              twinBridge: cfg.twinBridge, conn: cfg.conn, sw: cfg.sw, qty: cfg.qty, custom: cfg.custom,
+            },
+            indicativeTotal: null,
+            leadTime: 'Confirmed with quote',
+            lang: document.documentElement.lang,
+          }
+        : {
+            type: 'quote' as const,
+            ...fd,
+            product: 'compute',
+            config: { plat: cfg.plat, conn: cfg.conn, sw: cfg.sw, qty: cfg.qty, custom: cfg.custom },
+            indicativeTotal: c.total,
+            leadTime: c.leadEn,
+            lang: document.documentElement.lang,
+          };
+      const subject = isDuo
+        ? `Quote request: ${fd.company} (${cfg.qty} × EuroEdge Duo ${cfg.duoMode === 'cluster' ? '2× Cluster' : '1× Solo'} / ${duoTierName()}${cfg.sw ? ' + Switch' : ''})`
+        : `Quote request: ${fd.company} (${cfg.qty} × ${platName()}${cfg.sw ? ' + Switch' : ''})`;
       const mode = await submitLead(
-        { type: 'quote', ...fd, config: { ...cfg }, indicativeTotal: c.total, leadTime: c.leadEn, lang: document.documentElement.lang },
-        `Quote request: ${fd.company} (${cfg.qty} × ${platName()}${cfg.sw ? ' + Switch' : ''})`,
+        payload,
+        subject,
         `${summaryText(c)}\n\nName: ${fd.name}\nCompany: ${fd.company}\nEmail: ${fd.email}\nPhone: ${fd.phone || '-'}\nCountry: ${fd.country}\nIndustry: ${fd.industry}\nTarget delivery: ${fd.when}\n\nIntended application:\n${fd.use}`,
       );
       $('done-text').textContent = mode === 'sent'
@@ -304,6 +474,7 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
   .gi { width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12px; background: var(--surface-3); color: var(--text-2); }
   .opts { display: grid; gap: 12px; }
   .opts.two { grid-template-columns: 1fr 1fr; }
+  .opts.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .opt {
     width: 100%; text-align: left; display: flex; flex-direction: column; gap: 6px; padding: 18px 20px;
     border-radius: var(--radius); border: 1px solid var(--line-strong);
@@ -314,6 +485,7 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
   .opt[aria-pressed="true"] { border-color: var(--accent); background: var(--grain), linear-gradient(180deg, hsl(21 100% 55% / .09), hsl(21 100% 55% / .03)); }
   .opt[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
   .opt-top { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; }
+  .opts.three .opt-top { font-size: 15px; }
   .qty-row { display: flex; align-items: center; gap: 20px; }
   .qty-out { width: 64px; text-align: right; font-family: var(--font-display); font-size: 32px; font-weight: 600; letter-spacing: -0.03em; }
   .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
@@ -328,12 +500,13 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
   .sum-lines { margin: 20px 0 0; display: grid; gap: 10px; font-size: 14px; }
   .sum-lines :global(div) { display: flex; justify-content: space-between; gap: 12px; }
   .sum-lines :global(dt) { color: var(--muted); }
-  .sum-lines :global(dd) { margin: 0; }
+  .sum-lines :global(dd) { margin: 0; text-align: right; }
   .sum-lines :global(.good) { color: var(--ok); }
   .sum-lines :global(.good dt) { color: var(--ok); }
-  .sum-total { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .sum-total { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
   .sum-total .body-s { margin: 0; font-size: 13px; line-height: 1.4; }
   .sum-total strong { font-family: var(--font-display); font-size: 34px; font-weight: 600; letter-spacing: -0.03em; }
+  .sum-total strong.text-val { font-size: 20px; line-height: 1.2; text-align: right; letter-spacing: -0.02em; }
   .lead-time { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-2); margin: 16px 0 20px; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
   .small { font-size: 12px; margin: 12px 0 0; text-align: center; }
@@ -352,5 +525,6 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
   .next .body-s { margin: 6px 0 0; }
 
   @media (max-width: 1080px) { .cfg-grid { grid-template-columns: 1fr; } .summary { position: static; } }
+  @media (max-width: 780px) { .opts.three { grid-template-columns: 1fr; } }
   @media (max-width: 620px) { .opts.two, .form-grid { grid-template-columns: 1fr; } }
 </style>

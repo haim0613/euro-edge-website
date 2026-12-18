@@ -1,0 +1,7 @@
+---
+import Duo from '../../views/Duo.astro';
+import { prefixedLocales } from '../../i18n';
+export const getStaticPaths = () => prefixedLocales.map((lang) => ({ params: { lang }, props: { lang } }));
+const { lang } = Astro.props;
+---
+<Duo lang={lang} />
