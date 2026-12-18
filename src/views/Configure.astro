@@ -117,9 +117,10 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
 
       <aside class="summary panel" aria-label={c.summaryAria}>
         <div class="sum-media media">
-          <Image src={img.heroModule} alt="" widths={[500, 800]} sizes="400px" id="sum-img-compute" style="object-position:70% 50%" />
-          <Image src={img.duo} alt="" widths={[500, 800]} sizes="400px" id="sum-img-duo" hidden style="object-position:62% 50%" />
-          <Image src={img.stack} alt="" widths={[500, 800]} sizes="400px" id="sum-img-stack" hidden />
+          <Image src={img.heroModule} alt="" widths={[500, 800]} sizes="400px" id="sum-img-compute" loading="eager" style="object-position:72% 50%" />
+          <Image src={img.duo} alt="" widths={[500, 800]} sizes="400px" id="sum-img-duo" hidden loading="eager" style="object-position:80% 50%" />
+          <Image src={img.stack} alt="" widths={[500, 800]} sizes="400px" id="sum-img-stack" hidden loading="eager" style="object-position:72% 50%" />
+          <Image src={img.duoStack} alt="" widths={[500, 800]} sizes="400px" id="sum-img-duo-stack" hidden loading="eager" style="object-position:55% 50%" />
         </div>
         <div class="sum-body">
           <p class="eyebrow" id="sum-type">{c.live.typeEvaluation}</p>
@@ -345,9 +346,11 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
     document.querySelectorAll<HTMLElement>('[data-qty]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.qty! === cfg.qty)));
 
     const c = calc();
-    $('sum-img-compute').hidden = isDuo || cfg.sw;
-    $('sum-img-duo').hidden = !isDuo || cfg.sw;
-    $('sum-img-stack').hidden = !cfg.sw;
+    const showDuoCluster = isDuo && cfg.duoMode === 'cluster';
+    $('sum-img-compute').hidden = cfg.sw || showDuoCluster;
+    $('sum-img-duo').hidden = cfg.sw || !showDuoCluster;
+    $('sum-img-stack').hidden = !cfg.sw || showDuoCluster;
+    $('sum-img-duo-stack').hidden = !(cfg.sw && showDuoCluster);
 
     if (isDuo) {
       $('sum-type').textContent = cfg.custom ? L.typeCustom : L.typeDuoPilot;

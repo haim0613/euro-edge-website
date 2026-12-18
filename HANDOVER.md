@@ -8,12 +8,12 @@
 - Updated homepage platform showcase to 4 cards (adding `EuroEdge Duo` with **Quote on request**) and added `Duo` to desktop, mobile, and footer navigation across all 4 languages.
 - Added 3 gated engineering downloads (`ds-duo`, `step-duo`, `guide-sync-link`) on `/duo/` and `/resources/`.
 - Extended `/configure/` with a platform architecture selector (`Rugged Compute` vs. `EuroEdge Duo`), Duo mode/tier/camera/Twin Bridge options (`?product=duo`, `?mode=cluster`), and sequential section numbering.
-- Added AI concept hardware render `src/assets/img/duo.jpg` (registered in `src/data/images.ts`).
+- Added uniform hardware renders `src/assets/img/duo.jpg`, `src/assets/img/switch-module.jpg`, `src/assets/img/duo-stack.jpg`, and regenerated `src/assets/img/stack.jpg` (registered in `src/data/images.ts`) so single-unit (`hero-module.jpg`, `switch-module.jpg`), 2-unit (`duo.jpg`, `stack.jpg`), and 3-unit (`duo-stack.jpg`) product views match the rubber-bumpered chassis design across Home, Switch, Duo, Customization, Film, and the 6 configurator states.
 
 ## Files (Google Drive)
 - **euro-edge-site.zip**: the complete ready-to-host build (all of `dist/`). Unzip over the web root to deploy cleanly with matching `/_astro/*` asset hashes.
 - **euro-edge-source.zip**: the complete editable Astro `7.5.1` source (vanilla CSS).
-- **euro-edge-new-pages-and-fixes.zip**: developer delta package containing only the new/updated source files, git diff patch, freshly built updated pages (`duo`, `compute`, `configure`, `resources`, home, and `_astro/*`), and the fixed standalone HTML prototype.
+- **euro-edge-new-pages-and-fixes.zip**: developer delta package containing all new/updated source files, git diff patch, freshly built updated pages (`home`, `duo`, `switch`, `compute`, `configure`, `resources`, `customization`, and `/_astro/*` across EN/PL/DE/UA), and the updated standalone HTML prototype.
 
 ## Languages
 | Language | URL prefix | Example |

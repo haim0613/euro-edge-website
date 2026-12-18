@@ -13,7 +13,7 @@ const t = getDict(lang);
 const s = t.switchPage;
 ---
 <Base lang={lang} title={s.title} description={s.description}>
-  <PageHero eyebrow={s.eyebrow} title={s.heroTitle} lead={s.lead} image="stack" position="60% 40%">
+  <PageHero eyebrow={s.eyebrow} title={s.heroTitle} lead={s.lead} image="switchModule" position="65% 50%">
     <a href={lp(lang, '/configure/?stack=1')} class="btn btn-primary" id="switch-cta-configure">{s.addToConfig} <Arrow /></a>
     <button class="btn btn-secondary" data-download="ds-switch" id="switch-cta-datasheet">{t.common.downloadDatasheet}</button>
   </PageHero>
@@ -24,7 +24,7 @@ const s = t.switchPage;
 
   <section class="container section">
     <div class="split">
-      <div class="media reveal" style="aspect-ratio:4/3"><Image src={img.stack} alt={s.stackAlt} widths={[600, 1000]} sizes="(max-width: 960px) 100vw, 600px" /></div>
+      <div class="media reveal" style="aspect-ratio:16/10"><Image src={img.stack} alt={s.stackAlt} widths={[600, 1000]} sizes="(max-width: 960px) 100vw, 600px" loading="eager" style="object-position:72% 50%" /></div>
       <div class="reveal reveal-d1">
         <p class="eyebrow">{s.exportEyebrow}</p>
         <h2 class="h2" style="margin-top:16px">{s.exportTitle}</h2>

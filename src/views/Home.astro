@@ -16,10 +16,10 @@ const l = (p: string) => lp(lang, p);
 const eur = makeEur(langMeta[lang].intl);
 
 const productMeta = [
-  { href: l('/compute/'), price: pricing.nano as number | null, image: img.heroModule, pos: '68% 50%' },
-  { href: l('/duo/'), price: null as number | null, image: img.duo, pos: '62% 50%' },
-  { href: l('/switch/'), price: pricing.switch as number | null, image: img.stack, pos: '50% 22%' },
-  { href: l('/configure/?stack=1'), price: (pricing.nano + pricing.switch) as number | null, image: img.stack, pos: '50% 60%' },
+  { href: l('/compute/'), price: pricing.nano as number | null, image: img.heroModule, pos: '72% 50%' },
+  { href: l('/duo/'), price: null as number | null, image: img.duo, pos: '80% 50%' },
+  { href: l('/switch/'), price: pricing.switch as number | null, image: img.switchModule, pos: '72% 50%' },
+  { href: l('/configure/?stack=1'), price: (pricing.nano + pricing.switch) as number | null, image: img.stack, pos: '72% 50%' },
 ];
 const products = h.products.map((p, i) => ({ ...p, ...productMeta[i] }));
 ---
@@ -81,7 +81,7 @@ const products = h.products.map((p, i) => ({ ...p, ...productMeta[i] }));
     <div class="grid grid-4">
       {products.map((p, i) => (
         <a href={p.href} class={`product panel reveal reveal-d${i}`}>
-          <div class="media product-media"><Image src={p.image} alt="" widths={[500, 800]} sizes="(max-width: 620px) 100vw, 400px" style={`object-position:${p.pos}`} /></div>
+          <div class="media product-media"><Image src={p.image} alt="" widths={[500, 800]} sizes="(max-width: 620px) 100vw, 400px" loading="eager" style={`object-position:${p.pos}`} /></div>
           <div class="product-body">
             <p class="eyebrow">{p.tag}</p>
             <h3 class="h3" style="margin-top:12px">{p.title}</h3>
@@ -202,7 +202,7 @@ const products = h.products.map((p, i) => ({ ...p, ...productMeta[i] }));
 
   .product { display: flex; flex-direction: column; overflow: hidden; transition: transform .4s var(--ease), border-color .3s; }
   .product:hover { transform: translateY(-4px); border-color: var(--line-strong); }
-  .product-media { aspect-ratio: 4 / 3; border: 0; border-radius: 0; border-bottom: 1px solid var(--line); }
+  .product-media { aspect-ratio: 16 / 10; border: 0; border-radius: 0; border-bottom: 1px solid var(--line); }
   .product:hover .product-media :global(img) { transform: scale(1.05); }
   .product-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
   .product-foot { margin-top: auto; padding-top: 22px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; }

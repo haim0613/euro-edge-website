@@ -42,7 +42,7 @@ Copy `.env.example` to `.env`:
 - **Text** (copy, specs, FAQ, form labels) lives in the dictionaries `src/i18n/en.ts` (master), `pl.ts`, `de.ts` and `uk.ts`. The translations are typed against the English one, so a missing key fails `npx astro check`.
 - **Language-independent data** (prices, contact email, company name, domain, nav order) lives in **`src/data/site.ts`**.
 - **Pages & components:** shared page layouts are in `src/views/*.astro` (`Home.astro`, `Compute.astro`, `Duo.astro`, etc.) and interactive widgets in `src/components/*.astro` (including `DuoDemo.astro`). `src/pages/*.astro` (English) and `src/pages/[lang]/*.astro` (`pl`, `de`, `uk`) are thin route wrappers.
-- **Images:** registered in `src/data/images.ts` (files in `src/assets/img/`, including `duo.jpg`).
+- **Images:** registered in `src/data/images.ts` (files in `src/assets/img/`, including `switch-module.jpg`, `stack.jpg`, `duo.jpg`, and `duo-stack.jpg`).
 
 ## Translations
 
