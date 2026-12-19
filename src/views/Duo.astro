@@ -37,6 +37,25 @@ const dl = [
   </section>
 
   <section class="container section-tight">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">{p.advEyebrow}</p>
+        <h2 class="h2" style="margin-top:16px">{p.advTitle}</h2>
+      </div>
+      <p class="lead" style="max-width:44ch">{p.advLead}</p>
+    </div>
+    <div class="grid grid-3">
+      {p.advCards.map((a, i) => (
+        <div class={`panel panel-pad reveal reveal-d${i % 3}`}>
+          <p class="eyebrow">{a[0]}</p>
+          <h3 class="h4" style="margin-top:12px">{a[1]}</h3>
+          <p class="body-s" style="margin:10px 0 0">{a[2]}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section-tight">
     <DuoDemo lang={lang} />
   </section>
 

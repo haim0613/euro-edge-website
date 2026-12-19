@@ -65,7 +65,7 @@ Form option values (country, industry, timing, platform) are sent to sales in En
 - [ ] **File the EUIPO designs and the UPRP utility models first.** Keep `PUBLIC_NOINDEX=true` and keep all previews/renders private until EUIPO and UPRP applications have been filed at least 48 h before public disclosure.
 - [ ] Replace the AI concept images in `src/assets/img/` (including `duo.jpg`) with real product photography, CAD renders and lab and field footage.
 - [ ] Replace the placeholder contact email, company details and domain (`src/data/site.ts`, `astro.config.mjs`).
-- [ ] Finalize public retail pricing for EuroEdge Duo once production BOM and assembly costs are locked (currently shown as Quote on request).
+- [ ] Confirm final indicative EuroEdge Duo pricing (currently live from €2,200 solo / €4,200 cluster) and €25,000 custom platform NRE once production BOM and assembly costs are locked.
 - [ ] Connect `PUBLIC_LEAD_ENDPOINT` to the CRM and set up the auto-reply that sends datasheets (including `ds-duo`, `step-duo`, `guide-sync-link`).
 - [ ] Have counsel review the privacy notice; add a cookie banner if analytics are added.
 - [ ] Confirm the final prices, volume discounts and the MIL-STD-810H and EN 55032 claims once testing is complete.

@@ -11,13 +11,25 @@ export const site = {
   url: 'https://euro-edge.eu',
 };
 
-/** Indicative pricing in EUR, excl. VAT (source: business plan v5). */
+/** Indicative pricing in EUR, excl. VAT (source: business plan v5 & Duo v2.0). */
 export const pricing = {
   nano: 2200,
   nx: 4200,
+  duo: {
+    nano: 2200,
+    nx8: 3200,
+    nx16: 4200,
+  },
+  duoCluster: {
+    nano: 4200,
+    nx8: 6200,
+    nx16: 8000,
+  },
+  duoGmslPerNode: 250,
+  twinBridge: 350,
   milConnectors: 150,
   switch: 2200,
-  nre: 15000,
+  nre: 25000,
   customMinQty: 25,
   /** [minQty, discount] — indicative only, confirmed in the formal quote. */
   volume: [

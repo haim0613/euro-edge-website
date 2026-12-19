@@ -18,7 +18,7 @@ const eur = makeEur(langMeta[lang].intl);
 
 const productMeta = [
   { href: l('/compute/'), price: pricing.nano as number | null, image: img.heroModule, pos: '72% 50%' },
-  { href: l('/duo/'), price: null as number | null, image: img.duo, pos: '80% 50%' },
+  { href: l('/duo/'), price: pricing.duo.nano as number | null, image: img.duo, pos: '80% 50%' },
   { href: l('/switch/'), price: pricing.switch as number | null, image: img.switchModule, pos: '72% 50%' },
   { href: l('/configure/?stack=1'), price: (pricing.nano + pricing.switch) as number | null, image: img.stack, pos: '72% 50%' },
 ];

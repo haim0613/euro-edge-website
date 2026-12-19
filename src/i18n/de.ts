@@ -258,7 +258,7 @@ export const de: Dict = {
         ['SYNC-LINK-Cluster-Bus', '1× dediziertes 2.5GbE Intel I226-IT mit IEEE 1588 PTP in Hardware + 2-Draht-STM32-Heartbeat & Zündungssynchronisation'],
         ['USB, Feldbus & seriell', '2× Industrie-USB 3.0 (USB5744), 2× isoliertes CAN-FD (5 kVrms, ISO1042), 2× isoliertes RS-485 (5 kVrms, ISO1430 / ISO1410, bis 12 Mbit/s), 3× UART'],
         ['Wärmebudget', '20–30 W typische passive Wärmeabfuhr im Einzelgehäuse über gestuften Aluminium-Wärmesockel'],
-        ['Richtpreis', 'Angebot auf Anfrage'],
+        ['Richtpreis', 'ab 2.200 € (Orin Nano 8GB) · 3.200 € (NX 8GB) · 4.200 € (NX 16GB) zzgl. MwSt.'],
       ],
       cluster: [
         ['Cluster-Topologie', '2× 105 × 85 mm Knoten, verbunden über 1–10+ m geschirmtes, verriegelbares SYNC-LINK-Kabel oder verschraubbare passive Twin Bridge Koppelplatte'],
@@ -270,7 +270,7 @@ export const de: Dict = {
         ['Knoten-Synchronisation', 'Dedizierter, magnetisch isolierter 2,5-Gbit/s-SYNC-LINK mit µs-genauem IEEE 1588 PTP + <1 s Keepalived VRRP / STM32-Failover'],
         ['USB, Feldbus & seriell', '4× Industrie-USB 3.0, 4× isoliertes CAN-FD (5 kVrms), 4× isoliertes RS-485 (5 kVrms), 6× UART'],
         ['Verteilte Wärmelast', '40–60 W auf zwei separate CNC-Gehäuse verteilt (verdoppelte Oberfläche vermeidet lokale Hotspots)'],
-        ['Richtpreis', 'Angebot auf Anfrage'],
+        ['Richtpreis', 'ab 4.200 € (2× Nano) · 6.200 € (2× NX 8GB) · 8.000 € (2× NX 16GB) zzgl. MwSt.'],
       ],
       common: [
         ['Spannungsversorgung', 'Zwei redundante 12–60 V DC Eingänge (IN A + IN B) über Analog Devices LTC4359 Ideal-Dioden-OR-Schaltung (80 V Betrieb / 100 V Überspannungsschutz), 100-V-Abwärtswandler & automatische Orin-Nano/NX-Spannungswahl'],
@@ -367,7 +367,7 @@ export const de: Dict = {
       ['Verkaufen Sie über einen Online-Shop?', 'Nein. Jede Bestellung wird von einem Systemingenieur geprüft, damit wir die Kompatibilität mit Ihrem Fahrzeug bestätigen können. Danach erhalten Sie ein verbindliches Angebot und eine Proforma-Rechnung.'],
       ['Welche Software ist enthalten?', 'Ein schlankes Ubuntu / JetPack BSP mit Treibern für Videoerfassung (V4L2) und Energiemanagement. Ihre Anwendungs- und Missionssoftware installieren Sie selbst.'],
       ['Liefern Sie auch außerhalb der EU?', 'Ja, vorbehaltlich der üblichen Exportkontrollprüfung. Das Compute-Modul enthält keine Funkmodule, was den Versand vereinfacht. Lokal zertifizierte Modems werden im Bestimmungsland in den Switch & Power Hub eingesetzt.'],
-      ['Wie schnell erfolgt eine Anpassung?', 'Für Flotten ab 25 Einheiten liefern wir modifizierte Hardware in etwa 6 Wochen – bei einmaligen NRE-Kosten von 15.000 €.'],
+      ['Wie schnell erfolgt eine Anpassung?', 'Für Flotten ab 25 Einheiten liefern wir modifizierte Hardware in etwa 6 Wochen – bei einmaligen NRE-Kosten von 25.000 €.'],
     ],
   },
 
@@ -382,7 +382,7 @@ export const de: Dict = {
     statsAria: 'Kennzahlen',
     products: [
       { tag: 'Modul 1', title: 'Rugged Compute', text: 'Orin Nano 8GB oder Orin NX 16GB in einem abgedichteten, lüfterlosen Gehäuse.' },
-      { tag: 'Neu · Doppelknoten', title: 'EuroEdge Duo', text: 'Kompakter 105 × 85 mm Knoten. Einzeln nutzen oder zwei über 2.5GbE SYNC-LINK für <1 s Failover bzw. 314 TOPS koppeln.' },
+      { tag: 'Neu · Doppelknoten', title: 'EuroEdge Duo', text: '105 × 85 mm Knoten mit integriertem TPM 2.0 Sicherheitschip, Multi-Signal-I/O (FPV, GMSL2, CAN-FD, RS-485) und <1 s SYNC-LINK.' },
       { tag: 'Modul 2', title: 'Managed IP67 Switch & Smart Power Hub', text: 'Managed-IP67-Switch, Multi-WAN-Router (Starlink, Dual-5G, Mesh) und Remote-eFuse-Power-Hub.' },
       { tag: 'Der Stack', title: 'Compute + Power Hub', text: 'Auf ineinandergreifenden Schienen verschraubt. Ein kompletter Onboard-Hub pro Fahrzeug.' },
     ],
@@ -414,7 +414,7 @@ export const de: Dict = {
       ['Abgedichtet nach IP67/IP68, lüfterlos', '—', '✓', '✓'],
       ['Überspannungsgeschützter 12–60-V-Eingang', '—', '✓', 'Je nach Modell'],
       ['Differenzielle analoge Videoerfassung', '—', '4 Kanäle', 'Selten'],
-      ['Hardware-Anpassung für Flotten ab 25 Einheiten', '—', '6 Wochen · 15.000 € NRE', 'Feste Konfigurationen'],
+      ['Hardware-Anpassung für Flotten ab 25 Einheiten', '—', '6 Wochen · 25.000 € NRE', 'Feste Konfigurationen'],
       ['In der EU gefertigt, rückverfolgbare Komponentenherkunft', 'Unklar', 'EU-Ursprungszeugnis', '✓'],
       ['Typischer Preis', '~550 €', '2.200–4.200 €', '3.000–12.000+ €'],
     ],
@@ -432,7 +432,7 @@ export const de: Dict = {
     customTitle: 'Ihr Rahmen. Ihre Stecker. Sechs Wochen.',
     customFacts: [
       ['25+', 'Einheiten pro Flotte'],
-      ['15.000 €', 'einmalige NRE'],
+      ['25.000 €', 'einmalige NRE'],
       ['6 Wo.', 'bis zur Lieferung'],
     ],
     customCta: 'So funktioniert die Anpassung',
@@ -488,7 +488,7 @@ export const de: Dict = {
     eyebrow: 'Neu · Modularer Doppelknoten',
     /** HTML */
     heroTitle: 'EuroEdge Duo',
-    lead: 'Ein kompakter 10-lagiger 105 × 85 mm Knoten für enge UAV- und UGV-Bauräume – oder koppeln Sie zwei über isolierten 2.5GbE SYNC-LINK für <1 s Redundanz und bis zu 314 TOPS.',
+    lead: 'Ein kompakter 10-lagiger 105 × 85 mm Knoten mit integriertem TPM 2.0 Sicherheitschip und vielseitigem Multi-Signal-I/O (FPV, GMSL2, 5 kVrms CAN-FD & RS-485) – einzeln oder als 2× SYNC-LINK-Cluster für <1 s Redundanz und bis zu 314 TOPS.',
     configure: 'EuroEdge Duo konfigurieren',
     highlights: [
       ['105 × 85 mm', 'Kompakte 10-lagige EU-Non-PRC-Trägerplatine – pro Einheit 37 % kleiner als Standardgehäuse.'],
@@ -525,6 +525,17 @@ export const de: Dict = {
       ['Verschlüsselter NVMe-Speicher', 'NVIDIA Orin Secure Boot in Kombination mit TPM-gestützter LUKS-Vollverschlüsselung schützt KI-Modelle und Betriebsdaten auf M.2 NVMe.'],
       ['Nur kabelgebunden & EU-Ursprung', 'Keine integrierten HF-Module sorgen für klare Zolltarifierung (ECCN 5A992.c), ergänzt durch EU-Ursprungszeugnis und 100 % Non-PRC-Halbleiter aus Partnerländern.'],
     ],
+    advEyebrow: 'Multi-Signal-I/O & Hardware-Vorteile',
+    advTitle: 'Hardware-Sicherheit und jedes Fahrzeugsignal auf einer kompakten Platine.',
+    advLead: 'Entwickelt, um externe Grabber, Buswandler und Sicherheitsmodule auf Luft-, See- und Landplattformen vollständig zu ersetzen.',
+    advCards: [
+      ['Sicherheitschip', 'Integriertes Infineon TPM 2.0', 'Separater deutscher OPTIGA SLB 9672 am eigenen SPI-Bus für Hardware-Root-of-Trust, NVIDIA Orin Secure Boot, TPM-gestützte LUKS-NVMe-Verschlüsselung sowie Tamper/Zeroize-GPIO.'],
+      ['Multi-Format-Video', 'Analog-FPV, GMSL2 & MIPI CSI-2', '2× pseudodifferenzielle ADV7282A-M Analogeingänge (<88 ms Hardware-I2P), optional 2× GMSL2 Power-over-Coax (bis zu 4 virtuelle Kanäle) + 4-Lane-MIPI-CSI-2 sowie 2× Industrie-USB 3.0.'],
+      ['5-kVrms-Signalbusse', 'Isoliertes CAN-FD, RS-485 & Robotik-I/O', '2× 5 kVrms CAN-FD (bis 8 Mbit/s), 2× 5 kVrms RS-485 / Modbus (bis 12 Mbit/s, Auto-Richtung), 3× UART, 4× Managed-GbE sowie STM32 6–8× PWM, 4× 12-Bit-ADC, SPI und I2C – jeweils als eigene Fehlerdomäne.'],
+      ['100-V-Leistungsstufe', 'Doppelakku-OR-ing & Smart-eFuses', 'Zwei 12–60-V-Eingänge (LTC4359 Ideal-Diode-OR-ing, 80 V Betrieb / 100 V Stoßspannung) für 14S/16S-Akkus, automatische Nano/NX-Umschaltung und STM32-Smart-eFuses für den Remote-Neustart von Sensoren.'],
+      ['Modulare Mechanik', 'Wechselbare IP68-CNC-Frontplatte', 'Keine sperrigen Rundstecker auf der 10-lagigen IPC-Klasse-3-Platine. Wechsel zwischen M12, MIL-Rundsteckverbindern oder kundenspezifischen Kabelbäumen über modulare IP68-Alufrontplatten ohne PCB-Respin.'],
+      ['Ausfallsicherer Aufbau', 'Verteilte Kühlung & getrennte Domänen', 'Platzieren Sie Knoten A und B über 10 m entfernt (Backbord/Steuerbord oder Bug/Heck), um die passive Kühlfläche zu verdoppeln (40–60 W verteilt, keine Hotspots) und den Ausfall eines Bauraums abzufangen.'],
+    ],
     specsTitle: 'Eine kompakte Platine. Solo oder im Verbund.',
     modeAria: 'Ansicht der technischen Daten',
     tabSolo: '1× Solo-Knoten',
@@ -549,7 +560,7 @@ export const de: Dict = {
 
   customization: {
     title: 'Schnelle Anpassung',
-    description: 'Hardware-Anpassung der Euro EDGE Plattform für Flotten ab 25 Einheiten: Steckverbinder, Montage, Thermik und BSP-Image, geliefert in 6 Wochen bei 15.000 € NRE.',
+    description: 'Hardware-Anpassung der Euro EDGE Plattform für Flotten ab 25 Einheiten: Steckverbinder, Montage, Thermik und BSP-Image, geliefert in 6 Wochen bei 25.000 € NRE.',
     eyebrow: 'Kernplattform + schnelle Anpassung',
     /** HTML */
     heroTitle: 'Ihr Rahmen. Ihre Stecker. Sechs&nbsp;Wochen.',
@@ -648,12 +659,12 @@ export const de: Dict = {
     progressAria: 'Fortschritt',
     steps: ['Konfigurieren', 'Ihre Angaben', 'Angebot angefordert'],
     h1: 'Konfigurieren Sie Ihre Plattform',
-    lead: 'Für Rugged Compute sehen Sie den Richtpreis sofort – oder stellen Sie eine individuelle Angebotsanfrage für EuroEdge Duo zusammen. Ein Systemingenieur antwortet innerhalb von 24 Stunden.',
+    lead: 'Für Rugged Compute und EuroEdge Duo sehen Sie den Richtpreis sofort live im Konfigurator. Ein Systemingenieur prüft jede Anfrage und antwortet innerhalb von 24 Stunden.',
     productLabel: 'Plattformarchitektur',
     prodCompute: 'Rugged Compute',
     prodComputeDesc: '135 × 105 mm Flaggschiff-Hub · 4× Analog-FPV · direkter Richtpreis',
     prodDuo: 'EuroEdge Duo',
-    prodDuoDesc: 'Kompakter 105 × 85 mm Modulknoten · 1× Solo oder 2× SYNC-LINK-Cluster',
+    prodDuoDesc: '105 × 85 mm · TPM 2.0 · Multi-Signal-I/O · Live-Richtpreis',
     duoMode: 'Betriebsmodus',
     duoSolo: '1× kompakter Solo-Knoten',
     duoSoloDesc: 'Einzelnes abgedichtetes 105 × 85 mm Gehäuse · bis 157 TOPS, 2× Analog-FPV, 4× GbE',
@@ -756,6 +767,7 @@ export const de: Dict = {
       lineMode: 'Betriebsmodus',
       lineCam: 'Kamera-Interface',
       lineSyncCable: 'SYNC-LINK 2.5GbE-Kabel',
+      lineGmsl: 'Universal Max (GMSL2 PoC)',
       lineTwinBridge: 'Twin Bridge Koppelplatte',
       lineMil: 'MIL-circular-Steckverbinder',
       lineSwitch: 'Switch & Power Hub',

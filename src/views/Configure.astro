@@ -54,25 +54,25 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
         <fieldset class="group" id="grp-duo-mode" hidden>
           <legend class="h4"><span class="mono gi">2</span> {c.duoMode}</legend>
           <div class="opts two">
-            <button type="button" class="opt" data-duo-mode="solo" id="opt-duo-solo"><span class="opt-top"><strong>{c.duoSolo}</strong></span><span class="body-s">{c.duoSoloDesc}</span></button>
-            <button type="button" class="opt" data-duo-mode="cluster" id="opt-duo-cluster"><span class="opt-top"><strong>{c.duoCluster}</strong></span><span class="body-s">{c.duoClusterDesc}</span></button>
+            <button type="button" class="opt" data-duo-mode="solo" id="opt-duo-solo"><span class="opt-top"><strong>{c.duoSolo}</strong><span class="tnum" id="price-duo-solo">{eur(pricing.duo.nano)}–{eur(pricing.duo.nx16)}</span></span><span class="body-s">{c.duoSoloDesc}</span></button>
+            <button type="button" class="opt" data-duo-mode="cluster" id="opt-duo-cluster"><span class="opt-top"><strong>{c.duoCluster}</strong><span class="tnum" id="price-duo-cluster">{eur(pricing.duoCluster.nano)}–{eur(pricing.duoCluster.nx16)}</span></span><span class="body-s">{c.duoClusterDesc}</span></button>
           </div>
         </fieldset>
 
         <fieldset class="group" id="grp-duo-tier" hidden>
           <legend class="h4"><span class="mono gi">3</span> {c.duoTier}</legend>
           <div class="opts three">
-            <button type="button" class="opt" data-duo-tier="nano" id="opt-duo-nano"><span class="opt-top"><strong>Orin Nano 8GB</strong></span><span class="body-s">{c.duoNanoDesc}</span></button>
-            <button type="button" class="opt" data-duo-tier="nx8" id="opt-duo-nx8"><span class="opt-top"><strong>Orin NX 8GB</strong></span><span class="body-s">{c.duoNx8Desc}</span></button>
-            <button type="button" class="opt" data-duo-tier="nx16" id="opt-duo-nx16"><span class="opt-top"><strong>Orin NX 16GB</strong></span><span class="body-s">{c.duoNx16Desc}</span></button>
+            <button type="button" class="opt" data-duo-tier="nano" id="opt-duo-nano"><span class="opt-top"><strong>Orin Nano 8GB</strong><span class="tnum" data-duo-tier-price="nano">{eur(pricing.duo.nano)}</span></span><span class="body-s">{c.duoNanoDesc}</span></button>
+            <button type="button" class="opt" data-duo-tier="nx8" id="opt-duo-nx8"><span class="opt-top"><strong>Orin NX 8GB</strong><span class="tnum" data-duo-tier-price="nx8">{eur(pricing.duo.nx8)}</span></span><span class="body-s">{c.duoNx8Desc}</span></button>
+            <button type="button" class="opt" data-duo-tier="nx16" id="opt-duo-nx16"><span class="opt-top"><strong>Orin NX 16GB</strong><span class="tnum" data-duo-tier-price="nx16">{eur(pricing.duo.nx16)}</span></span><span class="body-s">{c.duoNx16Desc}</span></button>
           </div>
         </fieldset>
 
         <fieldset class="group" id="grp-duo-cam" hidden>
           <legend class="h4"><span class="mono gi">4</span> {c.duoCam}</legend>
           <div class="opts two">
-            <button type="button" class="opt" data-duo-cam="std" id="opt-duo-cam-std"><span class="opt-top"><strong>{c.duoCamStd}</strong></span><span class="body-s">{c.duoCamStdDesc}</span></button>
-            <button type="button" class="opt" data-duo-cam="max" id="opt-duo-cam-max"><span class="opt-top"><strong>{c.duoCamMax}</strong></span><span class="body-s">{c.duoCamMaxDesc}</span></button>
+            <button type="button" class="opt" data-duo-cam="std" id="opt-duo-cam-std"><span class="opt-top"><strong>{c.duoCamStd}</strong><span class="muted">{c.included}</span></span><span class="body-s">{c.duoCamStdDesc}</span></button>
+            <button type="button" class="opt" data-duo-cam="max" id="opt-duo-cam-max"><span class="opt-top"><strong>{c.duoCamMax}</strong><span class="tnum" id="price-duo-cam-max">+{eur(pricing.duoGmslPerNode)}</span></span><span class="body-s">{c.duoCamMaxDesc}</span></button>
           </div>
         </fieldset>
 
@@ -80,7 +80,7 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
           <legend class="h4"><span class="mono gi">3</span> {c.connectors}</legend>
           <div class="opts two">
             <button type="button" class="opt" data-conn="m12" id="opt-m12"><span class="opt-top"><strong>{c.m12}</strong><span class="muted">{c.included}</span></span><span class="body-s">{c.m12Desc}</span></button>
-            <button type="button" class="opt" data-conn="mil" id="opt-mil"><span class="opt-top"><strong>{c.mil}</strong><span class="tnum price-tag">+{eur(pricing.milConnectors)}</span></span><span class="body-s">{c.milDesc}</span></button>
+            <button type="button" class="opt" data-conn="mil" id="opt-mil"><span class="opt-top"><strong>{c.mil}</strong><span class="tnum price-tag" id="price-mil">+{eur(pricing.milConnectors)}</span></span><span class="body-s">{c.milDesc}</span></button>
           </div>
         </fieldset>
 
@@ -88,7 +88,7 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
           <legend class="h4"><span class="mono gi">4</span> {c.addon}</legend>
           <div class="opts">
             <button type="button" class="opt" id="opt-switch" aria-pressed="false"><span class="opt-top"><strong>{c.switchName}</strong><span class="tnum price-tag">+{eur(pricing.switch)}</span></span><span class="body-s">{c.switchDesc}</span></button>
-            <button type="button" class="opt" id="opt-twin-bridge" aria-pressed="false" hidden><span class="opt-top"><strong>{c.twinBridgeName}</strong></span><span class="body-s">{c.twinBridgeDesc}</span></button>
+            <button type="button" class="opt" id="opt-twin-bridge" aria-pressed="false" hidden><span class="opt-top"><strong>{c.twinBridgeName}</strong><span class="tnum">+{eur(pricing.twinBridge)}</span></span><span class="body-s">{c.twinBridgeDesc}</span></button>
           </div>
         </fieldset>
 
@@ -239,14 +239,23 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
   if (params.get('custom')) { cfg.qty = 25; cfg.custom = true; }
 
   function calc() {
-    const unit = pricing[cfg.plat] + (cfg.conn === 'mil' ? pricing.milConnectors : 0) + (cfg.sw ? pricing.switch : 0);
+    const isDuo = cfg.product === 'duo';
+    const nodes = isDuo && cfg.duoMode === 'cluster' ? 2 : 1;
+    const base = isDuo
+      ? (cfg.duoMode === 'cluster' ? pricing.duoCluster[cfg.duoTier] : pricing.duo[cfg.duoTier])
+      : pricing[cfg.plat];
+    const gmsl = isDuo && cfg.duoCam === 'max' ? pricing.duoGmslPerNode * nodes : 0;
+    const tb = isDuo && cfg.duoMode === 'cluster' && cfg.twinBridge ? pricing.twinBridge : 0;
+    const mil = cfg.conn === 'mil' ? pricing.milConnectors * nodes : 0;
+    const sw = cfg.sw ? pricing.switch : 0;
+    const unit = base + gmsl + tb + mil + sw;
     const disc = pricing.volume.find(([min]) => cfg.qty >= min)?.[1] ?? 0;
     const hw = unit * cfg.qty * (1 - disc);
     const nre = cfg.custom ? pricing.nre : 0;
     const leadKey = cfg.custom ? 'lead6' : cfg.qty <= 10 ? 'lead3' : cfg.qty <= 50 ? 'lead3to4' : 'lead4to6';
     const leadEn = { lead6: '6 weeks', lead3: '3 weeks', lead3to4: '3–4 weeks', lead4to6: '4–6 weeks' }[leadKey];
     const type = cfg.custom ? L.typeCustom : cfg.qty <= 2 ? L.typeEvaluation : cfg.qty < 25 ? L.typePilot : L.typeFleet;
-    return { unit, disc, hw, nre, total: hw + nre, lead: L[leadKey], leadEn, type };
+    return { base, gmsl, tb, mil, sw, unit, disc, hw, nre, total: hw + nre, lead: L[leadKey], leadEn, type };
   }
   const platName = () => (cfg.plat === 'nx' ? 'Orin NX 16GB' : 'Orin Nano 8GB');
   const duoTierName = () => (cfg.duoTier === 'nx16' ? 'Orin NX 16GB' : cfg.duoTier === 'nx8' ? 'Orin NX 8GB' : 'Orin Nano 8GB');
@@ -256,19 +265,21 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
     const row = (k: string, v: string, cls = '') => `<div class="${cls}"><dt>${k}</dt><dd class="tnum">${v}</dd></div>`;
     if (cfg.product === 'duo') {
       let h = row(L.lineMode, cfg.duoMode === 'cluster' ? L.valCluster : L.valSolo);
-      h += row(L.lineCompute, duoTierName());
-      h += row(L.lineCam, cfg.duoCam === 'max' ? L.valCamMax : L.valCamStd);
+      h += row(`${L.lineCompute} · ${duoTierName()}`, eur(c.base));
       if (cfg.duoMode === 'cluster') h += row(L.lineSyncCable, L.includedLabel);
-      if (cfg.conn === 'mil') h += row(L.lineMil, L.includedLabel);
-      if (cfg.sw) h += row(L.lineSwitch, '+');
-      if (cfg.duoMode === 'cluster' && cfg.twinBridge) h += row(L.lineTwinBridge, '+');
+      if (c.gmsl) h += row(L.lineGmsl, eur(c.gmsl));
+      else h += row(L.lineCam, L.valCamStd);
+      if (c.mil) h += row(L.lineMil, eur(c.mil));
+      if (c.sw) h += row(L.lineSwitch, eur(c.sw));
+      if (c.tb) h += row(L.lineTwinBridge, eur(c.tb));
       h += row(L.lineQty, `× ${cfg.qty}`);
-      if (cfg.custom) h += row(L.lineNre, L.quoteOnRequest);
+      if (c.disc) h += row(L.lineDiscount, `−${Math.round(c.disc * 100)}%`, 'good');
+      if (c.nre) h += row(L.lineNre, eur(c.nre));
       return h;
     }
-    let h = row(`${L.lineCompute} · ${platName()}`, eur(pricing[cfg.plat]));
-    if (cfg.conn === 'mil') h += row(L.lineMil, eur(pricing.milConnectors));
-    if (cfg.sw) h += row(L.lineSwitch, eur(pricing.switch));
+    let h = row(`${L.lineCompute} · ${platName()}`, eur(c.base));
+    if (c.mil) h += row(L.lineMil, eur(c.mil));
+    if (c.sw) h += row(L.lineSwitch, eur(c.sw));
     h += row(L.lineQty, `× ${cfg.qty}`);
     if (c.disc) h += row(L.lineDiscount, `−${Math.round(c.disc * 100)}%`, 'good');
     if (c.nre) h += row(L.lineNre, eur(c.nre));
@@ -290,7 +301,7 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
       lines.push(
         `Quantity: ${cfg.qty}`,
         `Customization: ${cfg.custom ? 'yes (NRE)' : 'no'}`,
-        'Pricing: Quote on request · lead time Confirmed with quote',
+        `Indicative total: ${eurEn(c.total)} excl. VAT · lead time ${c.leadEn}`,
         `Website language: ${document.documentElement.lang}`,
       );
       return lines.join('\n');
@@ -309,16 +320,27 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
 
   function render() {
     const isDuo = cfg.product === 'duo';
+    const isCluster = isDuo && cfg.duoMode === 'cluster';
+    const nodes = isCluster ? 2 : 1;
     if (cfg.duoMode !== 'cluster') cfg.twinBridge = false;
 
     $('grp-compute-tier').hidden = isDuo;
     $('grp-duo-mode').hidden = !isDuo;
     $('grp-duo-tier').hidden = !isDuo;
     $('grp-duo-cam').hidden = !isDuo;
-    $('opt-twin-bridge').hidden = !(isDuo && cfg.duoMode === 'cluster');
-    $('volume-note').hidden = isDuo;
-    $('sum-vat-note').hidden = isDuo;
-    document.querySelectorAll<HTMLElement>('.price-tag').forEach((el) => (el.hidden = isDuo));
+    $('opt-twin-bridge').hidden = !isCluster;
+    $('volume-note').hidden = false;
+    $('sum-vat-note').hidden = false;
+    document.querySelectorAll<HTMLElement>('.price-tag').forEach((el) => (el.hidden = false));
+
+    // Dynamic Duo / multi-node price labels
+    const tierPrices = isCluster ? pricing.duoCluster : pricing.duo;
+    document.querySelectorAll<HTMLElement>('[data-duo-tier-price]').forEach((el) => {
+      const k = el.dataset.duoTierPrice as keyof typeof tierPrices;
+      el.textContent = eur(tierPrices[k]);
+    });
+    $('price-duo-cam-max').textContent = `+${eur(pricing.duoGmslPerNode * nodes)}`;
+    $('price-mil').textContent = `+${eur(pricing.milConnectors * nodes)}`;
 
     let gi = 0;
     document.querySelectorAll<HTMLElement>('#step-1 fieldset.group').forEach((fs) => {
@@ -352,25 +374,18 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
     $('sum-img-stack').hidden = !cfg.sw || showDuoCluster;
     $('sum-img-duo-stack').hidden = !(cfg.sw && showDuoCluster);
 
+    $('sum-type').textContent = c.type;
     if (isDuo) {
-      $('sum-type').textContent = cfg.custom ? L.typeCustom : L.typeDuoPilot;
-      $('sum-title').textContent = `${cfg.duoMode === 'cluster' ? L.titleDuoCluster : L.titleDuoSolo} · ${duoTierShort()}`;
-      $('sum-total').textContent = L.quoteOnRequest;
-      $('sum-total-2').textContent = L.quoteOnRequest;
-      $('sum-total').classList.add('text-val');
-      $('sum-total-2').classList.add('text-val');
-      $('sum-lead').textContent = L.leadConfirmed;
-      $('sum-lead-2').textContent = L.leadConfirmed;
+      $('sum-title').textContent = `${cfg.duoMode === 'cluster' ? L.titleDuoCluster : L.titleDuoSolo}${cfg.sw ? ' + Power Hub' : ''} · ${duoTierShort()}`;
     } else {
-      $('sum-type').textContent = c.type;
       $('sum-title').textContent = `${cfg.sw ? L.titleStack : L.titleCompute} · ${cfg.plat === 'nx' ? 'NX 16GB' : 'Nano 8GB'}`;
-      $('sum-total').textContent = eur(c.total);
-      $('sum-total-2').textContent = eur(c.total);
-      $('sum-total').classList.remove('text-val');
-      $('sum-total-2').classList.remove('text-val');
-      $('sum-lead').textContent = c.lead;
-      $('sum-lead-2').textContent = c.lead;
     }
+    $('sum-total').textContent = eur(c.total);
+    $('sum-total-2').textContent = eur(c.total);
+    $('sum-total').classList.remove('text-val');
+    $('sum-total-2').classList.remove('text-val');
+    $('sum-lead').textContent = c.lead;
+    $('sum-lead-2').textContent = c.lead;
     $('sum-lines').innerHTML = linesHtml(c);
     $('sum-lines-2').innerHTML = linesHtml(c);
   }
@@ -427,8 +442,8 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
               duoMode: cfg.duoMode, duoTier: cfg.duoTier, duoCam: cfg.duoCam,
               twinBridge: cfg.twinBridge, conn: cfg.conn, sw: cfg.sw, qty: cfg.qty, custom: cfg.custom,
             },
-            indicativeTotal: null,
-            leadTime: 'Confirmed with quote',
+            indicativeTotal: c.total,
+            leadTime: c.leadEn,
             lang: document.documentElement.lang,
           }
         : {
@@ -441,8 +456,8 @@ const clientStrings = { intl: langMeta[lang].intl, ...c.live };
             lang: document.documentElement.lang,
           };
       const subject = isDuo
-        ? `Quote request: ${fd.company} (${cfg.qty} × EuroEdge Duo ${cfg.duoMode === 'cluster' ? '2× Cluster' : '1× Solo'} / ${duoTierName()}${cfg.sw ? ' + Switch' : ''})`
-        : `Quote request: ${fd.company} (${cfg.qty} × ${platName()}${cfg.sw ? ' + Switch' : ''})`;
+        ? `Quote request: ${fd.company} (${cfg.qty} × EuroEdge Duo ${cfg.duoMode === 'cluster' ? '2× Cluster' : '1× Solo'} / ${duoTierName()}${cfg.sw ? ' + Power Hub' : ''})`
+        : `Quote request: ${fd.company} (${cfg.qty} × ${platName()}${cfg.sw ? ' + Power Hub' : ''})`;
       const mode = await submitLead(
         payload,
         subject,
