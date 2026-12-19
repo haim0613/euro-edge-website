@@ -6,7 +6,7 @@
  * - Translate values only. Never rename keys, and keep `id`, `image` and `kind` values unchanged.
  * - Keep {placeholders} such as {name}, {n}, {total}, {email}, {legalName} exactly as written.
  * - Strings marked "HTML" may contain <br/>, &nbsp; or &amp;. Keep that markup.
- * - Keep product names (Euro EDGE, NVIDIA Jetson Orin, Multi-Comm Switch, M12, eFuse…) and numbers as they are.
+ * - Keep product names (Euro EDGE, NVIDIA Jetson Orin, Managed IP67 Switch & Smart Power Hub, M12, eFuse…) and numbers as they are.
  */
 export const en = {
   meta: {
@@ -35,7 +35,7 @@ export const en = {
   nav: {
     compute: 'Compute',
     duo: 'Duo',
-    switch: 'Multi-Comm Switch',
+    switch: 'Switch & Power Hub',
     applications: 'Applications',
     customization: 'Customization',
     quality: 'Quality',
@@ -54,7 +54,7 @@ export const en = {
     platform: 'Platform',
     compute: 'Rugged Compute',
     duo: 'EuroEdge Duo',
-    switch: 'Multi-Comm Switch',
+    switch: 'Switch & Power Hub',
     customization: 'Fast customization',
     explore: 'Explore',
     applications: 'Applications',
@@ -118,7 +118,7 @@ export const en = {
     bondLead: 'Switch links off to simulate signal loss. Traffic is bonded per packet and fails over automatically.',
     diagramAria: 'Link bonding diagram',
     links: ['Starlink', '5G / LTE · A', '5G / LTE · B', 'IP-mesh radio'],
-    switchLabel: 'Switch',
+    switchLabel: 'Power Hub',
     bondingLabel: 'bonding',
     groundLine1: 'Ground',
     groundLine2: 'station',
@@ -193,7 +193,7 @@ export const en = {
         id: 'active',
         tab: '3. Active-Active Twin',
         title: '2× Doubled Capacity Cluster',
-        desc: 'Run both nodes simultaneously—mounted Port & Starboard on USV hulls or bolted into a rigid Twin Bridge brick with an optional Multi-Comm Switch.',
+        desc: 'Run both nodes simultaneously—mounted Port & Starboard on USV hulls or bolted into a rigid Twin Bridge brick with an optional Managed IP67 Switch & Smart Power Hub.',
         target: 'Ideal for: Autonomous USVs · 8-camera heavy UGVs · Multi-sensor platforms',
         compute: 'Up to 314 TOPS · 2× HW NVENC',
         video: '4× Analog FPV + up to 4× GMSL2 coax',
@@ -231,13 +231,13 @@ export const en = {
         ['Networking', 'Integrated gigabit Ethernet switch'],
         ['Fieldbus', 'Galvanically isolated CAN and RS-485 (Modbus)'],
         ['Safety MCU', 'STM32 hardware watchdog, peripheral power keys, ignition sense'],
-        ['Enclosure', 'Milled 6061-T6 aluminium, anodized, IP67/IP68, internal EMI partition'],
+        ['Enclosure', 'Milled 6061-T6 aluminium, anodized, IP67/IP68, internal EMI partition (~155 × 125 × 52 mm)'],
         ['Connectors', 'Sealed M12 or MIL-circular'],
         ['Cooling', 'Passive thermal pedestal, 40 W+ budget, zero fans'],
         ['Mounting', 'Integrated 3D-printed corner dampers, bolt-on'],
         ['Environmental', 'Designed for MIL-STD-810H shock and vibration testing'],
         ['Software', 'Ubuntu / JetPack BSP, V4L2 capture and STM32 power drivers'],
-        ['Radios', 'None. Wired only; radios live in the Multi-Comm Switch'],
+        ['Radios', 'None. Wired only; radios live in the Managed IP67 Switch & Smart Power Hub'],
         ['Compliance', 'CE, EU Certificate of Origin, NDAA-compliant component sourcing'],
       ],
     },
@@ -248,7 +248,7 @@ export const en = {
       ['Remote control', 'Network-switchable power-cycling per output'],
       ['Expansion', '2–3 × M.2 B-key / E-key bays behind a sealed, shielded service hatch'],
       ['Stacking', 'Interlocking rails + sealed Ethernet and power link to the Compute module'],
-      ['Enclosure', 'Compact milled aluminium, IP67, M12 connectors'],
+      ['Enclosure', 'Compact milled aluminium, IP67, M12 connectors (~155 × 125 × 38 mm)'],
       ['Indicative price', 'from €2,200, excl. VAT'],
     ],
     duoSpecs: {
@@ -309,7 +309,7 @@ export const en = {
         intro: 'Uncrewed surface vessels for hydrography, environmental monitoring and offshore operations.',
         points: [
           ['IP68 sealed', 'Double O-ring seals with compression stops. Every unit is leak-tested.'],
-          ['Always connected', 'The Multi-Comm Switch bonds Starlink and 5G for continuous telemetry offshore.'],
+          ['Always connected', 'The Managed IP67 Switch & Smart Power Hub bonds Starlink and 5G for continuous telemetry offshore.'],
           ['Remote recovery', 'Power-cycle a frozen terminal from shore over the eFuse outputs.'],
         ],
       },
@@ -357,7 +357,7 @@ export const en = {
     /** `id` and `kind` must stay unchanged in every language. */
     resources: [
       { id: 'ds-compute', title: 'Rugged Compute datasheet', kind: 'PDF', note: 'Specs, I/O, dimensions' },
-      { id: 'ds-switch', title: 'Multi-Comm Switch datasheet', kind: 'PDF', note: 'Ports, bonding, power outputs' },
+      { id: 'ds-switch', title: 'Managed IP67 Switch & Smart Power Hub datasheet', kind: 'PDF', note: 'Ports, bonding, power outputs' },
       { id: 'step-compute', title: 'Rugged Compute 3D model', kind: 'STEP', note: 'For your CAD integration' },
       { id: 'guide-integration', title: 'Integration guide', kind: 'PDF', note: 'Pinout, mounting, harnessing' },
       { id: 'guide-bsp', title: 'BSP quick-start', kind: 'PDF', note: 'JetPack image, V4L2, watchdog' },
@@ -370,7 +370,7 @@ export const en = {
       ['Can I buy a single unit for evaluation?', 'Yes. Choose 1–2 units in the configurator. Evaluation units ship in about 3 weeks after the proforma invoice is paid.'],
       ['Do you sell through an online shop?', 'No. Every order is reviewed by a systems engineer so we can confirm compatibility with your vehicle, then you get a formal quote and proforma invoice.'],
       ['Which software is included?', 'A clean Ubuntu / JetPack BSP with video capture (V4L2) and power-management drivers. You install your own application and mission software.'],
-      ['Do you ship outside the EU?', 'Yes, subject to standard export screening. The Compute module has no radios, which keeps shipping simple. Locally certified modems go into the Switch in the destination country.'],
+      ['Do you ship outside the EU?', 'Yes, subject to standard export screening. The Compute module has no radios, which keeps shipping simple. Locally certified modems go into the Switch & Power Hub in the destination country.'],
       ['How fast is customization?', 'For fleets of 25+ units we deliver modified hardware in about 6 weeks, for a one-off NRE of €15,000.'],
     ],
   },
@@ -387,8 +387,8 @@ export const en = {
     products: [
       { tag: 'Module 1', title: 'Rugged Compute', text: 'Orin Nano 8GB or Orin NX 16GB in one sealed, fanless housing.' },
       { tag: 'New · Twin-Node', title: 'EuroEdge Duo', text: 'Compact 105 × 85 mm node. Deploy solo or pair two over 2.5GbE SYNC-LINK for <1 s failover or 314 TOPS.' },
-      { tag: 'Module 2', title: 'Multi-Comm & Power Switch', text: 'Bonds Starlink, dual 5G and mesh radio, with remote eFuse power-cycling.' },
-      { tag: 'The stack', title: 'Compute + Switch', text: 'Bolted together on interlocking rails. One complete onboard hub per vehicle.' },
+      { tag: 'Module 2', title: 'Managed IP67 Switch & Smart Power Hub', text: 'Managed IP67 switch, multi-WAN router (Starlink, dual 5G, mesh) and remote eFuse power hub.' },
+      { tag: 'The stack', title: 'Compute + Power Hub', text: 'Bolted together on interlocking rails. One complete onboard hub per vehicle.' },
     ],
     consEyebrow: 'Integration, simplified',
     /** HTML */
@@ -468,17 +468,17 @@ export const en = {
   },
 
   switchPage: {
-    title: 'Multi-Comm & Power Switch',
-    description: 'Rugged multi-WAN switch that bonds Starlink, dual 5G/LTE and mesh radio, with remote eFuse power-cycling and M.2 modem bays. Stacks onto the Euro EDGE Rugged Compute module.',
+    title: 'Managed IP67 Switch & Smart Power Hub',
+    description: 'Managed IP67 switch, multi-WAN router (Starlink, dual 5G/LTE, mesh) and smart eFuse power hub with M.2 modem bays. Stacks onto Euro EDGE Rugged Compute or Duo.',
     eyebrow: 'Module 2',
     /** HTML */
-    heroTitle: 'Multi-Comm &amp; Power&nbsp;Switch',
-    lead: 'A rugged 8-port router that bonds Starlink, dual 5G/LTE and mesh radio into one resilient link. You can power-cycle any connected device remotely, mid-mission.',
+    heroTitle: 'Managed IP67 Switch &amp; Smart Power&nbsp;Hub',
+    lead: 'A managed IP67 8-port switch, multi-WAN router and smart power hub in one slim sealed chassis—bonding Starlink, dual 5G/LTE and mesh radio with remote eFuse power-cycling.',
     addToConfig: 'Add to configuration',
-    stackAlt: 'Compute and Switch modules bolted together',
+    stackAlt: 'Compute and Switch & Power Hub modules bolted together',
     exportEyebrow: 'Designed for export',
-    exportTitle: 'Radios in the switch. Compute stays simple.',
-    exportLead: "The Compute module ships with no radio chips. Locally approved 5G, LTE or Wi-Fi modems go into the Switch's sealed M.2 bays in the destination country, so each market's radio certification is handled locally.",
+    exportTitle: 'Radios in the Power Hub. Compute stays simple.',
+    exportLead: "The Compute module ships with no radio chips. Locally approved 5G, LTE or Wi-Fi modems go into the Switch & Power Hub's sealed M.2 bays in the destination country, so each market's radio certification is handled locally.",
     facts: [
       ['2–3×', 'M.2 B/E-key bays'],
       ['24/48 V', 'eFuse outputs'],
@@ -503,10 +503,10 @@ export const en = {
     linkEyebrow: 'Inter-node fabric & coupling',
     linkTitle: 'Two physical modes. Zero fragile backplanes.',
     linkLead: 'Rejecting unisolated high-speed board-to-board ribbons, SYNC-LINK pairs magnetically isolated 2.5GbE with dedicated low-speed STM32 heartbeat and ignition-sync lines.',
-    linkAlt: 'EuroEdge Duo nodes and Switch hardware stacking assembly',
+    linkAlt: 'EuroEdge Duo nodes and Switch & Power Hub stacking assembly',
     linkModes: [
       ['Mode A · Shielded SYNC-LINK cable', 'Single locking cable spanning 1 to 10+ meters between separated compartments (e.g., port/starboard USV hulls or nose/tail airframes) with full surge isolation.'],
-      ['Mode B · Passive Twin Bridge & Switch', 'A bolt-on 4-layer passive coupler plate locks Node A and Node B into a rigid IP68 stack, distributes dual-battery power, bridges SYNC-LINK internally, and mates to the Multi-Comm Switch.'],
+      ['Mode B · Passive Twin Bridge & Power Hub', 'A bolt-on 4-layer passive coupler plate locks Node A and Node B into a rigid IP68 stack, distributes dual-battery power, bridges SYNC-LINK internally, and mates to the Managed IP67 Switch & Smart Power Hub.'],
     ],
     linkFacts: [
       ['2.5 Gbps', 'Isolated PTP fabric'],
@@ -682,7 +682,7 @@ export const en = {
     mil: 'MIL-circular',
     milDesc: 'Bayonet lock for high-vibration environments',
     addon: 'Add-on module',
-    switchName: 'Multi-Comm & Power Switch',
+    switchName: 'Managed IP67 Switch & Smart Power Hub',
     switchDesc: 'Starlink + dual 5G + mesh bonding, eFuse remote reboot, M.2 modem bays',
     twinBridgeName: 'Twin Bridge Passive Coupler',
     twinBridgeDesc: '4-layer passive coupler plate locking Node A + B into a rigid IP68 brick with internal SYNC-LINK',
@@ -752,7 +752,7 @@ export const en = {
       leadConfirmed: 'Confirmed with quote',
       quoteOnRequest: 'Quote on request',
       includedLabel: 'Included',
-      titleStack: 'Compute + Switch stack',
+      titleStack: 'Compute + Power Hub stack',
       titleCompute: 'Rugged Compute',
       titleDuoSolo: 'EuroEdge Duo (1× Solo)',
       titleDuoCluster: 'EuroEdge Duo (2× Cluster)',
@@ -762,7 +762,7 @@ export const en = {
       lineSyncCable: 'SYNC-LINK 2.5GbE cable',
       lineTwinBridge: 'Twin Bridge coupler',
       lineMil: 'MIL-circular connectors',
-      lineSwitch: 'Multi-Comm Switch',
+      lineSwitch: 'Switch & Power Hub',
       lineQty: 'Quantity',
       lineDiscount: 'Volume discount (indicative)',
       lineNre: 'Customization NRE',
@@ -776,6 +776,41 @@ export const en = {
       errSend: 'Something went wrong while sending. Please try again or email us directly.',
       doneSent: 'Thank you, {name}. A confirmation is on its way to {email}.',
       doneMail: "Your email app has opened with the full request. Press send and we'll reply to {email} within 24 hours.",
+    },
+  },
+  scaleCompare: {
+    eyebrow: 'True physical scale',
+    title: 'Smaller than it looks. Built for tight airframes.',
+    lead: 'Studio macro renders make rugged hardware look massive. Compare exact external dimensions—including corner dampers—against everyday objects.',
+    moduleLabel: 'Euro EDGE hardware',
+    refLabel: 'Compare next to',
+    unitLabel: 'Units',
+    topView: 'Top footprint (W × D)',
+    sideView: 'Side profile (Height)',
+    gridNote: '10 mm engineering grid · proportional 1:1 scale',
+    footnote: 'Nominal sealed enclosure envelope including semi-rubber corner dampers. Exact CAD tolerances are provided in the STEP models.',
+    statSize: 'External size',
+    statInner: 'Form factor',
+    statMass: 'Est. mass',
+    statCompare: 'Scale takeaway',
+    modules: {
+      duo: { name: 'EuroEdge Duo (1×)', short: 'Duo 1×', inner: '105 × 85 mm PCB · IP68', note: 'Shorter than a smartphone — fits in one palm.' },
+      compute: { name: 'Rugged Compute', short: 'Compute', inner: '135 × 105 mm PCB · IP67/68', note: 'Same length as a smartphone; less than half the height of a soda can.' },
+      switch: { name: 'IP67 Switch & Power Hub', short: 'Power Hub', inner: 'Flat-top + M.2 bay · IP67', note: 'Ultra-slim 38 mm chassis bolts directly beneath Compute or Duo.' },
+      stack: { name: 'Compute + Power Hub', short: 'Full Stack', inner: '2 modules on rails · IP67', note: 'Even both bolted modules stand 25 mm shorter than a 330 ml soda can.' },
+    },
+    refs: {
+      phone: { name: '6.3" Smartphone', dim: '150 × 72 × 8 mm' },
+      can: { name: '330 ml Soda Can', dim: '66 Ø × 115 mm' },
+      card: { name: 'Credit / ID Card', dim: '85.6 × 54 mm' },
+      laptop: { name: '14" Laptop', dim: '312 × 221 × 16 mm' },
+    },
+    takeaways: {
+      shorterLen: '{pct}% shorter than a {ref}',
+      similarLen: 'Within {mm} mm of a {ref} length',
+      shorterHeight: '{pct}% shorter in height than a {ref}',
+      areaShare: 'Only {pct}% of a {ref} footprint',
+      compactCard: '{mult}× a credit card footprint (sealed + dampers)',
     },
   },
 };

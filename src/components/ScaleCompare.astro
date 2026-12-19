@@ -1,0 +1,576 @@
+---
+import { getDict, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  defaultModule?: 'duo' | 'compute' | 'switch' | 'stack';
+}
+const { lang, defaultModule = 'compute' } = Astro.props;
+const s = getDict(lang).scaleCompare;
+const modKeys = ['duo', 'compute', 'switch', 'stack'] as const;
+const refKeys = ['phone', 'can', 'card', 'laptop'] as const;
+const i18nData = JSON.stringify({
+  modules: s.modules,
+  refs: s.refs,
+  takeaways: s.takeaways,
+  topView: s.topView,
+  sideView: s.sideView,
+});
+---
+<div class="scale-cmp" data-scale-compare data-default-module={defaultModule} data-i18n={i18nData}>
+  <div class="section-head reveal">
+    <div>
+      <p class="eyebrow">{s.eyebrow}</p>
+      <h2 class="h2" style="margin-top:16px">{s.title}</h2>
+    </div>
+    <p class="lead" style="max-width:44ch">{s.lead}</p>
+  </div>
+
+  <div class="panel sc-panel reveal">
+    <div class="sc-controls">
+      <div class="sc-group">
+        <span class="sc-label">{s.moduleLabel}</span>
+        <div class="segmented" role="tablist" aria-label={s.moduleLabel}>
+          {modKeys.map((k) => (
+            <button type="button" role="tab" data-sc-mod={k} aria-selected={k === defaultModule ? 'true' : 'false'}>
+              {s.modules[k].short}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="sc-group">
+        <span class="sc-label">{s.refLabel}</span>
+        <div class="segmented" role="tablist" aria-label={s.refLabel}>
+          {refKeys.map((k) => (
+            <button type="button" role="tab" data-sc-ref={k} aria-selected={k === 'phone' ? 'true' : 'false'}>
+              {s.refs[k].name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="sc-group sc-unit-group">
+        <span class="sc-label">{s.unitLabel}</span>
+        <div class="segmented" role="group" aria-label={s.unitLabel}>
+          <button type="button" data-sc-unit="mm" aria-pressed="true">mm</button>
+          <button type="button" data-sc-unit="in" aria-pressed="false">in</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc-grid">
+      <figure class="sc-stage">
+        <figcaption class="sc-cap">
+          <span class="mono">{s.topView}</span>
+          <span class="sc-cap-note">{s.gridNote}</span>
+        </figcaption>
+        <svg class="sc-svg" viewBox="0 0 560 320" data-sc-top role="img" aria-label={s.topView}></svg>
+      </figure>
+
+      <figure class="sc-stage">
+        <figcaption class="sc-cap">
+          <span class="mono">{s.sideView}</span>
+          <span class="sc-cap-note" data-sc-scale-label>1:1</span>
+        </figcaption>
+        <svg class="sc-svg" viewBox="0 0 420 320" data-sc-side role="img" aria-label={s.sideView}></svg>
+      </figure>
+    </div>
+
+    <div class="sc-stats">
+      <div>
+        <span class="sc-stat-l">{s.statSize}</span>
+        <strong class="sc-stat-v mono" data-sc-size>—</strong>
+      </div>
+      <div>
+        <span class="sc-stat-l">{s.statInner}</span>
+        <strong class="sc-stat-v" data-sc-inner>—</strong>
+      </div>
+      <div>
+        <span class="sc-stat-l">{s.statMass}</span>
+        <strong class="sc-stat-v mono" data-sc-mass>—</strong>
+      </div>
+      <div class="sc-stat-accent">
+        <span class="sc-stat-l">{s.statCompare}</span>
+        <strong class="sc-stat-v" data-sc-takeaway>—</strong>
+        <p class="sc-note-s" data-sc-note></p>
+      </div>
+    </div>
+
+    <p class="sc-foot">{s.footnote}</p>
+  </div>
+</div>
+
+<script>
+  type ModKey = 'duo' | 'compute' | 'switch' | 'stack';
+  type RefKey = 'phone' | 'can' | 'card' | 'laptop';
+  type Unit = 'mm' | 'in';
+
+  interface ModSpec { w: number; d: number; h: number; massG: number; fins: boolean; stacked: boolean; ports: number; }
+  interface RefSpec { w: number; d: number; h: number; shape: RefKey; }
+
+  const MODS: Record<ModKey, ModSpec> = {
+    duo:     { w: 125, d: 105, h: 50, massG: 580,  fins: true,  stacked: false, ports: 3 },
+    compute: { w: 155, d: 125, h: 52, massG: 890,  fins: true,  stacked: false, ports: 5 },
+    switch:  { w: 155, d: 125, h: 38, massG: 680,  fins: false, stacked: false, ports: 6 },
+    stack:   { w: 155, d: 125, h: 90, massG: 1570, fins: true,  stacked: true,  ports: 6 },
+  };
+
+  const REFS: Record<RefKey, RefSpec> = {
+    phone:  { w: 150,  d: 72,  h: 8.3,  shape: 'phone' },
+    can:    { w: 66,   d: 66,  h: 115,  shape: 'can' },
+    card:   { w: 85.6, d: 54,  h: 0.8,  shape: 'card' },
+    laptop: { w: 312,  d: 221, h: 15.5, shape: 'laptop' },
+  };
+
+  function fmtDim(mm: number, unit: Unit): string {
+    if (unit === 'in') return `${(mm / 25.4).toFixed(mm < 10 ? 2 : 1)} in`;
+    return mm < 10 ? `${mm.toFixed(1)} mm` : `${Math.round(mm)} mm`;
+  }
+
+  function fmtMass(g: number, unit: Unit): string {
+    if (unit === 'in') return `~${(g / 453.592).toFixed(2)} lb`;
+    return g >= 1000 ? `~${(g / 1000).toFixed(2)} kg` : `~${g} g`;
+  }
+
+  function gridSvg(w: number, h: number, originX: number, originY: number, pxPerMm: number): string {
+    const step = 10 * pxPerMm;
+    const major = 50 * pxPerMm;
+    let out = '';
+    const minorStep = step < 7 ? major : step;
+    for (let x = originX % minorStep; x <= w; x += minorStep) {
+      const isMaj = Math.abs(((x - originX) / major) - Math.round((x - originX) / major)) < 0.04;
+      out += `<line x1="${x.toFixed(1)}" y1="0" x2="${x.toFixed(1)}" y2="${h}" stroke="${isMaj ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.035)'}" stroke-width="1"/>`;
+    }
+    for (let y = originY % minorStep; y <= h; y += minorStep) {
+      const isMaj = Math.abs(((y - originY) / major) - Math.round((y - originY) / major)) < 0.04;
+      out += `<line x1="0" y1="${y.toFixed(1)}" x2="${w}" y2="${y.toFixed(1)}" stroke="${isMaj ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.035)'}" stroke-width="1"/>`;
+    }
+    return out;
+  }
+
+  function fillTpl(tpl: string, vars: Record<string, string | number>): string {
+    return tpl.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''));
+  }
+
+  function esc(str: string): string {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function hDim(x1: number, x2: number, y: number, label: string, color = '#ff6a1a', above = true): string {
+    const mid = (x1 + x2) / 2;
+    const ty = above ? y - 7 : y + 14;
+    return `
+      <g>
+        <line x1="${x1.toFixed(1)}" y1="${(y - 5).toFixed(1)}" x2="${x1.toFixed(1)}" y2="${(y + 5).toFixed(1)}" stroke="${color}" stroke-width="1.2"/>
+        <line x1="${x2.toFixed(1)}" y1="${(y - 5).toFixed(1)}" x2="${x2.toFixed(1)}" y2="${(y + 5).toFixed(1)}" stroke="${color}" stroke-width="1.2"/>
+        <line x1="${x1.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${color}" stroke-width="1.2"/>
+        <text x="${mid.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" fill="${color}" font-size="11" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">${esc(label)}</text>
+      </g>`;
+  }
+
+  function vDim(x: number, y1: number, y2: number, label: string, color = '#ff6a1a', side: 'left' | 'right' = 'left'): string {
+    const mid = (y1 + y2) / 2;
+    const tx = side === 'left' ? x - 8 : x + 8;
+    const anchor = side === 'left' ? 'end' : 'start';
+    return `
+      <g>
+        <line x1="${(x - 5).toFixed(1)}" y1="${y1.toFixed(1)}" x2="${(x + 5).toFixed(1)}" y2="${y1.toFixed(1)}" stroke="${color}" stroke-width="1.2"/>
+        <line x1="${(x - 5).toFixed(1)}" y1="${y2.toFixed(1)}" x2="${(x + 5).toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="1.2"/>
+        <line x1="${x.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="1.2"/>
+        <text x="${tx.toFixed(1)}" y="${(mid + 4).toFixed(1)}" text-anchor="${anchor}" fill="${color}" font-size="11" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">${esc(label)}</text>
+      </g>`;
+  }
+
+  function drawTopModule(x: number, y: number, w: number, d: number, mod: ModSpec, s: number): string {
+    const b = Math.max(8, 13 * s);
+    const rx = Math.max(2, 3 * s);
+    let inner = '';
+    if (mod.fins) {
+      const count = mod.w >= 145 ? 10 : 8;
+      const padX = b * 0.95;
+      const span = w - padX * 2;
+      const step = span / count;
+      const finW = step * 0.48;
+      for (let i = 0; i < count; i++) {
+        const fx = x + padX + i * step + (step - finW) / 2;
+        inner += `<rect x="${fx.toFixed(1)}" y="${(y + 4 * s).toFixed(1)}" width="${finW.toFixed(1)}" height="${(d - 8 * s).toFixed(1)}" rx="1" fill="#2d343d" stroke="#12161b" stroke-width="0.6"/>`;
+      }
+      inner += `<rect x="${(x + w * 0.14).toFixed(1)}" y="${(y + d * 0.36).toFixed(1)}" width="${(w * 0.72).toFixed(1)}" height="${(d * 0.28).toFixed(1)}" rx="2" fill="rgba(16,19,24,0.82)"/>`;
+    } else {
+      // Flat Switch & Power Hub top plate + M.2 hatch
+      const m = 8 * s;
+      inner += `<rect x="${(x + m).toFixed(1)}" y="${(y + m).toFixed(1)}" width="${(w - m * 2).toFixed(1)}" height="${(d - m * 2).toFixed(1)}" rx="${(2.5 * s).toFixed(1)}" fill="#262c34" stroke="#3c4450" stroke-width="0.8"/>`;
+      inner += `<rect x="${(x + m * 1.4).toFixed(1)}" y="${(y + m * 1.4).toFixed(1)}" width="${(w * 0.36).toFixed(1)}" height="${(d * 0.44).toFixed(1)}" rx="2" fill="#1b2026" stroke="#47515e" stroke-width="0.8"/>`;
+      inner += `<circle cx="${(x + m * 1.4 + 4.5 * s).toFixed(1)}" cy="${(y + m * 1.4 + 4.5 * s).toFixed(1)}" r="${Math.max(1.2, 2.2 * s).toFixed(1)}" fill="#9ba6b2"/>`;
+      inner += `<circle cx="${(x + m * 1.4 + w * 0.36 - 4.5 * s).toFixed(1)}" cy="${(y + m * 1.4 + d * 0.44 - 4.5 * s).toFixed(1)}" r="${Math.max(1.2, 2.2 * s).toFixed(1)}" fill="#9ba6b2"/>`;
+    }
+
+    // Front M12 connector collars protruding slightly on bottom edge
+    let ports = '';
+    const portSpacing = (w - b * 2.6) / mod.ports;
+    for (let i = 0; i < mod.ports; i++) {
+      const px = x + b * 1.3 + portSpacing * (i + 0.5);
+      const pw = Math.max(4, 9 * s);
+      const ph = Math.max(3, 5 * s);
+      ports += `<rect x="${(px - pw / 2).toFixed(1)}" y="${(y + d).toFixed(1)}" width="${pw.toFixed(1)}" height="${ph.toFixed(1)}" rx="1" fill="#6f7a87" stroke="#1b2026" stroke-width="0.6"/>`;
+      ports += `<rect x="${(px - pw / 2).toFixed(1)}" y="${(y + d + 0.4).toFixed(1)}" width="${pw.toFixed(1)}" height="${Math.max(1, 1.5 * s).toFixed(1)}" fill="#ff6a1a"/>`;
+    }
+
+    // 4 rubber corner dampers (L-caps)
+    const bs = b;
+    const bt = Math.max(3.5, 6 * s);
+    const bumpers = `
+      <path d="M${x - 1.5} ${y + bs} V${y - 1.5} H${x + bs} V${y + bt} H${x + bt} V${y + bs} Z" fill="#0b0d10" stroke="#30363f" stroke-width="0.8"/>
+      <path d="M${x + w + 1.5} ${y + bs} V${y - 1.5} H${x + w - bs} V${y + bt} H${x + w - bt} V${y + bs} Z" fill="#0b0d10" stroke="#30363f" stroke-width="0.8"/>
+      <path d="M${x - 1.5} ${y + d - bs} V${y + d + 1.5} H${x + bs} V${y + d - bt} H${x + bt} V${y + d - bs} Z" fill="#0b0d10" stroke="#30363f" stroke-width="0.8"/>
+      <path d="M${x + w + 1.5} ${y + d - bs} V${y + d + 1.5} H${x + w - bs} V${y + d - bt} H${x + w - bt} V${y + d - bs} Z" fill="#0b0d10" stroke="#30363f" stroke-width="0.8"/>
+    `;
+
+    const fs = Math.max(7.5, Math.min(13, w * 0.085));
+    const logoY = mod.fins ? y + d / 2 + fs * 0.35 : y + d * 0.72;
+    const logoX = mod.fins ? x + w / 2 : x + w * 0.68;
+
+    return `
+      <g>
+        <rect x="${(x + 3).toFixed(1)}" y="${(y + 5).toFixed(1)}" width="${w.toFixed(1)}" height="${d.toFixed(1)}" rx="${rx}" fill="rgba(0,0,0,0.45)"/>
+        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${d.toFixed(1)}" rx="${rx}" fill="#20252c" stroke="#535d6a" stroke-width="1"/>
+        ${inner}
+        ${ports}
+        ${bumpers}
+        <text x="${logoX.toFixed(1)}" y="${logoY.toFixed(1)}" text-anchor="middle" fill="#e8edf2" font-size="${fs.toFixed(1)}" font-weight="700" letter-spacing="1.4" font-family="system-ui,-apple-system,sans-serif">EURO EDGE</text>
+      </g>`;
+  }
+
+  function drawTopRef(x: number, y: number, w: number, d: number, ref: RefSpec, s: number): string {
+    if (ref.shape === 'phone') {
+      const r = Math.max(6, 12 * s);
+      return `
+        <g>
+          <rect x="${(x + 2).toFixed(1)}" y="${(y + 4).toFixed(1)}" width="${w.toFixed(1)}" height="${d.toFixed(1)}" rx="${r}" fill="rgba(0,0,0,0.4)"/>
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${d.toFixed(1)}" rx="${r}" fill="#171b21" stroke="#667385" stroke-width="1.3"/>
+          <rect x="${(x + 3).toFixed(1)}" y="${(y + 3).toFixed(1)}" width="${(w - 6).toFixed(1)}" height="${(d - 6).toFixed(1)}" rx="${Math.max(4, r - 2.5)}" fill="#0e1217"/>
+          <rect x="${(x + 12 * s).toFixed(1)}" y="${(y + d / 2 - 11 * s).toFixed(1)}" width="${Math.max(3, 5 * s).toFixed(1)}" height="${Math.max(12, 22 * s).toFixed(1)}" rx="3" fill="#252c36"/>
+          <line x1="${(x + w * 0.25).toFixed(1)}" y1="${(y + d * 0.2).toFixed(1)}" x2="${(x + w * 0.62).toFixed(1)}" y2="${(y + d * 0.78).toFixed(1)}" stroke="rgba(255,255,255,0.06)" stroke-width="${Math.max(4, 16 * s).toFixed(1)}"/>
+        </g>`;
+    }
+    if (ref.shape === 'can') {
+      const cx = x + w / 2;
+      const cy = y + d / 2;
+      const r = w / 2;
+      return `
+        <g>
+          <circle cx="${(cx + 2).toFixed(1)}" cy="${(cy + 4).toFixed(1)}" r="${r.toFixed(1)}" fill="rgba(0,0,0,0.4)"/>
+          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="#8d97a3" stroke="#cfd6de" stroke-width="1.2"/>
+          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r * 0.84).toFixed(1)}" fill="#4c5560" stroke="#a6b0bc" stroke-width="1"/>
+          <ellipse cx="${(cx - r * 0.14).toFixed(1)}" cy="${cy.toFixed(1)}" rx="${(r * 0.24).toFixed(1)}" ry="${(r * 0.18).toFixed(1)}" fill="#30363e" stroke="#9aa4b0" stroke-width="0.9"/>
+          <rect x="${(cx + r * 0.04).toFixed(1)}" y="${(cy - r * 0.13).toFixed(1)}" width="${(r * 0.34).toFixed(1)}" height="${(r * 0.26).toFixed(1)}" rx="${(r * 0.12).toFixed(1)}" fill="none" stroke="#c3cbd4" stroke-width="${Math.max(1.2, 2.2 * s).toFixed(1)}"/>
+        </g>`;
+    }
+    if (ref.shape === 'card') {
+      const r = Math.max(3, 5 * s);
+      return `
+        <g>
+          <rect x="${(x + 2).toFixed(1)}" y="${(y + 3).toFixed(1)}" width="${w.toFixed(1)}" height="${d.toFixed(1)}" rx="${r}" fill="rgba(0,0,0,0.38)"/>
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${d.toFixed(1)}" rx="${r}" fill="#262f3b" stroke="#6f7f94" stroke-width="1.1"/>
+          <rect x="${(x + w * 0.12).toFixed(1)}" y="${(y + d * 0.34).toFixed(1)}" width="${(w * 0.17).toFixed(1)}" height="${(d * 0.26).toFixed(1)}" rx="2" fill="#d6b36a" stroke="#997c40" stroke-width="0.7"/>
+          <line x1="${(x + w * 0.12).toFixed(1)}" y1="${(y + d * 0.78).toFixed(1)}" x2="${(x + w * 0.78).toFixed(1)}" y2="${(y + d * 0.78).toFixed(1)}" stroke="rgba(255,255,255,0.22)" stroke-width="${Math.max(1.5, 2.4 * s).toFixed(1)}" stroke-linecap="round"/>
+        </g>`;
+    }
+    // Laptop (closed 14")
+    const r = Math.max(4, 10 * s);
+    return `
+      <g>
+        <rect x="${(x + 2).toFixed(1)}" y="${(y + 4).toFixed(1)}" width="${w.toFixed(1)}" height="${d.toFixed(1)}" rx="${r}" fill="rgba(0,0,0,0.4)"/>
+        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${d.toFixed(1)}" rx="${r}" fill="#2e3540" stroke="#7d8998" stroke-width="1.2"/>
+        <rect x="${(x + 3).toFixed(1)}" y="${(y + 2).toFixed(1)}" width="${(w - 6).toFixed(1)}" height="${Math.max(3, 6 * s).toFixed(1)}" rx="2" fill="#181d24"/>
+        <rect x="${(x + w * 0.43).toFixed(1)}" y="${(y + d - 2.5).toFixed(1)}" width="${(w * 0.14).toFixed(1)}" height="2.5" rx="1" fill="#525d6c"/>
+        <circle cx="${(x + w / 2).toFixed(1)}" cy="${(y + d / 2).toFixed(1)}" r="${Math.max(4, 14 * s).toFixed(1)}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+      </g>`;
+  }
+
+  function drawSideUnit(x: number, bottomY: number, w: number, h: number, fins: boolean, ports: number, s: number): string {
+    const y = bottomY - h;
+    const finH = fins ? h * 0.24 : 0;
+    const bodyY = y + finH;
+    const bodyH = h - finH;
+    const bW = Math.max(6, 11 * s);
+    let out = `<rect x="${x.toFixed(1)}" y="${bodyY.toFixed(1)}" width="${w.toFixed(1)}" height="${bodyH.toFixed(1)}" rx="2" fill="#232830" stroke="#596472" stroke-width="1"/>`;
+    if (fins) {
+      const count = w > 120 ? 10 : 8;
+      const pad = bW * 0.9;
+      const span = w - pad * 2;
+      const step = span / count;
+      for (let i = 0; i < count; i++) {
+        out += `<rect x="${(x + pad + i * step + step * 0.2).toFixed(1)}" y="${y.toFixed(1)}" width="${(step * 0.55).toFixed(1)}" height="${(finH + 1.5).toFixed(1)}" rx="0.8" fill="#3a434f" stroke="#181c22" stroke-width="0.5"/>`;
+      }
+    } else {
+      out += `<rect x="${(x + bW * 0.5).toFixed(1)}" y="${y.toFixed(1)}" width="${(w - bW).toFixed(1)}" height="${Math.max(2, 4 * s).toFixed(1)}" rx="1" fill="#3a434f" stroke="#5d6876" stroke-width="0.6"/>`;
+    }
+    // Ports on front face
+    const pArea = w - bW * 2.5;
+    const pStep = pArea / ports;
+    const pr = Math.max(2.2, Math.min(5.2, bodyH * 0.16));
+    const py = bodyY + bodyH * 0.55;
+    for (let i = 0; i < ports; i++) {
+      const px = x + bW * 1.25 + pStep * (i + 0.5);
+      out += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(pr + 1.1).toFixed(1)}" fill="#ff6a1a" fill-opacity="0.85"/>`;
+      out += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${pr.toFixed(1)}" fill="#12161b" stroke="#8f9aa8" stroke-width="0.9"/>`;
+    }
+    // Corner dampers left/right
+    out += `<rect x="${(x - 1.5).toFixed(1)}" y="${(y + 1).toFixed(1)}" width="${bW.toFixed(1)}" height="${(h - 1).toFixed(1)}" rx="2.5" fill="#0b0d10" stroke="#30363f" stroke-width="0.8"/>`;
+    out += `<rect x="${(x + w - bW + 1.5).toFixed(1)}" y="${(y + 1).toFixed(1)}" width="${bW.toFixed(1)}" height="${(h - 1).toFixed(1)}" rx="2.5" fill="#0b0d10" stroke="#30363f" stroke-width="0.8"/>`;
+    return out;
+  }
+
+  function drawSideRef(x: number, bottomY: number, w: number, h: number, ref: RefSpec): string {
+    const drawH = Math.max(ref.shape === 'card' ? 2.5 : 3, h);
+    const y = bottomY - drawH;
+    if (ref.shape === 'can') {
+      const lipH = Math.max(4, drawH * 0.06);
+      return `
+        <g>
+          <rect x="${(x + w * 0.05).toFixed(1)}" y="${(y + lipH).toFixed(1)}" width="${(w * 0.9).toFixed(1)}" height="${(drawH - lipH * 1.8).toFixed(1)}" fill="#464f5a" stroke="#9aa5b1" stroke-width="1"/>
+          <rect x="${(x + w * 0.14).toFixed(1)}" y="${(y + lipH).toFixed(1)}" width="${(w * 0.16).toFixed(1)}" height="${(drawH - lipH * 1.8).toFixed(1)}" fill="rgba(255,255,255,0.12)"/>
+          <polygon points="${x + w * 0.05},${y + lipH} ${x + w * 0.15},${y} ${x + w * 0.85},${y} ${x + w * 0.95},${y + lipH}" fill="#98a3b0" stroke="#cfd6de" stroke-width="0.8"/>
+          <polygon points="${x + w * 0.05},${bottomY - lipH * 0.8} ${x + w * 0.15},${bottomY} ${x + w * 0.85},${bottomY} ${x + w * 0.95},${bottomY - lipH * 0.8}" fill="#6c7682"/>
+        </g>`;
+    }
+    if (ref.shape === 'phone') {
+      return `
+        <g>
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${drawH.toFixed(1)}" rx="${(drawH / 2).toFixed(1)}" fill="#262e39" stroke="#8592a3" stroke-width="1"/>
+          <rect x="${(x + w * 0.08).toFixed(1)}" y="${(y - 2).toFixed(1)}" width="${(w * 0.12).toFixed(1)}" height="2.2" rx="0.8" fill="#525d6c"/>
+        </g>`;
+    }
+    if (ref.shape === 'card') {
+      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${drawH.toFixed(1)}" rx="1" fill="#89a1bf" stroke="#c3d2e6" stroke-width="0.6"/>`;
+    }
+    // Laptop side profile
+    return `
+      <g>
+        <rect x="${x.toFixed(1)}" y="${(y + drawH * 0.45).toFixed(1)}" width="${w.toFixed(1)}" height="${(drawH * 0.55).toFixed(1)}" rx="2" fill="#2e3540" stroke="#7d8998" stroke-width="0.9"/>
+        <rect x="${(x + 2).toFixed(1)}" y="${y.toFixed(1)}" width="${(w - 4).toFixed(1)}" height="${(drawH * 0.45).toFixed(1)}" rx="1.5" fill="#464f5c" stroke="#9aa5b1" stroke-width="0.8"/>
+      </g>`;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-scale-compare]').forEach((root) => {
+    const data = JSON.parse(root.dataset.i18n || '{}');
+    let modKey = (root.dataset.defaultModule as ModKey) || 'compute';
+    let refKey: RefKey = 'phone';
+    let unit: Unit = 'mm';
+
+    const topSvg = root.querySelector<SVGSVGElement>('[data-sc-top]')!;
+    const sideSvg = root.querySelector<SVGSVGElement>('[data-sc-side]')!;
+    const scaleLabel = root.querySelector<HTMLElement>('[data-sc-scale-label]')!;
+    const elSize = root.querySelector<HTMLElement>('[data-sc-size]')!;
+    const elInner = root.querySelector<HTMLElement>('[data-sc-inner]')!;
+    const elMass = root.querySelector<HTMLElement>('[data-sc-mass]')!;
+    const elTake = root.querySelector<HTMLElement>('[data-sc-takeaway]')!;
+    const elNote = root.querySelector<HTMLElement>('[data-sc-note]')!;
+
+    function render() {
+      const mod = MODS[modKey];
+      const ref = REFS[refKey];
+      const mInfo = data.modules[modKey];
+      const rInfo = data.refs[refKey];
+
+      // --- TOP VIEW (560 x 320) ---
+      const gapMm = refKey === 'laptop' ? 32 : 28;
+      const topPadX = 78;
+      const topScale = Math.min(
+        (560 - topPadX * 2) / (mod.w + gapMm + ref.w),
+        (320 - 116) / Math.max(mod.d, ref.d)
+      );
+      const mw = mod.w * topScale;
+      const md = mod.d * topScale;
+      const rw = ref.w * topScale;
+      const rd = ref.d * topScale;
+      const gap = gapMm * topScale;
+      const totalW = mw + gap + rw;
+      const startX = (560 - totalW) / 2;
+      const centerY = 158;
+      const my = centerY - md / 2;
+      const ry = centerY - rd / 2;
+      const rx = startX + mw + gap;
+
+      const labelYTop = Math.max(my, ry) + 46;
+      const bottomCapY = Math.min(298, Math.max(my + md, ry + rd) + 50);
+      const capY = Math.max(labelYTop, bottomCapY);
+
+      topSvg.innerHTML =
+        gridSvg(560, 320, startX, my, topScale) +
+        drawTopModule(startX, my, mw, md, mod, topScale) +
+        drawTopRef(rx, ry, rw, rd, ref, topScale) +
+        hDim(startX, startX + mw, my - 16, fmtDim(mod.w, unit), '#ff6a1a', true) +
+        vDim(startX - 14, my, my + md, fmtDim(mod.d, unit), '#ff6a1a', 'left') +
+        hDim(rx, rx + rw, ry - 16, fmtDim(ref.w, unit), '#8fa0b5', true) +
+        (refKey === 'can' ? '' : vDim(rx + rw + 14, ry, ry + rd, fmtDim(ref.d, unit), '#8fa0b5', 'right')) +
+        `<text x="${(startX + mw / 2).toFixed(1)}" y="${(capY - 12).toFixed(1)}" text-anchor="middle" fill="#eef2f6" font-size="12" font-weight="600">${esc(mInfo.short)}</text>` +
+        `<text x="${(startX + mw / 2).toFixed(1)}" y="${(capY + 4).toFixed(1)}" text-anchor="middle" fill="#8fa0b5" font-size="10.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">${esc(fmtDim(mod.w, unit))} × ${esc(fmtDim(mod.d, unit))}</text>` +
+        `<text x="${(rx + rw / 2).toFixed(1)}" y="${(capY - 12).toFixed(1)}" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">${esc(rInfo.name)}</text>` +
+        `<text x="${(rx + rw / 2).toFixed(1)}" y="${(capY + 4).toFixed(1)}" text-anchor="middle" fill="#8fa0b5" font-size="10.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">${esc(ref.shape === 'can' ? 'Ø ' + fmtDim(ref.w, unit) : fmtDim(ref.w, unit) + ' × ' + fmtDim(ref.d, unit))}</text>`;
+
+      // --- SIDE ELEVATION (420 x 320) ---
+      const baseY = 248;
+      const sideGapMm = 28;
+      const sidePadX = 72;
+      const maxH = Math.max(mod.h, ref.h, 70);
+      const sideScale = Math.min(
+        (420 - sidePadX * 2) / (mod.w + sideGapMm + ref.w),
+        (baseY - 62) / maxH
+      );
+      const smw = mod.w * sideScale;
+      const smh = mod.h * sideScale;
+      const srw = ref.w * sideScale;
+      const srh = ref.h * sideScale;
+      const sg = sideGapMm * sideScale;
+      const sx = (420 - (smw + sg + srw)) / 2;
+      const srx = sx + smw + sg;
+
+      let sideUnit = '';
+      if (mod.stacked) {
+        const swH = 38 * sideScale;
+        const cpH = 52 * sideScale;
+        sideUnit =
+          drawSideUnit(sx, baseY, smw, swH, false, 6, sideScale) +
+          `<rect x="${(sx + 6 * sideScale).toFixed(1)}" y="${(baseY - swH - 1.2).toFixed(1)}" width="${(smw - 12 * sideScale).toFixed(1)}" height="2.4" fill="#ff6a1a" fill-opacity="0.65"/>` +
+          drawSideUnit(sx, baseY - swH, smw, cpH, true, 5, sideScale);
+      } else {
+        sideUnit = drawSideUnit(sx, baseY, smw, smh, mod.fins, mod.ports, sideScale);
+      }
+
+      const modTopY = baseY - smh;
+      const refTopY = baseY - Math.max(ref.shape === 'card' ? 2.5 : 3, srh);
+
+      sideSvg.innerHTML =
+        gridSvg(420, 320, sx, baseY, sideScale) +
+        `<line x1="18" y1="${baseY}" x2="402" y2="${baseY}" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>` +
+        `<line x1="${(sx + smw + 2).toFixed(1)}" y1="${modTopY.toFixed(1)}" x2="${(srx + srw).toFixed(1)}" y2="${modTopY.toFixed(1)}" stroke="#ff6a1a" stroke-opacity="0.45" stroke-dasharray="4 4" stroke-width="1"/>` +
+        sideUnit +
+        drawSideRef(srx, baseY, srw, srh, ref) +
+        vDim(sx - 12, modTopY, baseY, fmtDim(mod.h, unit), '#ff6a1a', 'left') +
+        vDim(srx + srw + 12, Math.min(refTopY, baseY - 12), baseY, fmtDim(ref.h, unit), '#8fa0b5', 'right') +
+        `<text x="${(sx + smw / 2).toFixed(1)}" y="${baseY + 24}" text-anchor="middle" fill="#eef2f6" font-size="11.5" font-weight="600">${esc(mInfo.short)}</text>` +
+        `<text x="${(sx + smw / 2).toFixed(1)}" y="${baseY + 39}" text-anchor="middle" fill="#8fa0b5" font-size="10.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">${esc(fmtDim(mod.h, unit))}</text>` +
+        `<text x="${(srx + srw / 2).toFixed(1)}" y="${baseY + 24}" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="600">${esc(rInfo.name)}</text>` +
+        `<text x="${(srx + srw / 2).toFixed(1)}" y="${baseY + 39}" text-anchor="middle" fill="#8fa0b5" font-size="10.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">${esc(fmtDim(ref.h, unit))}</text>`;
+
+      // --- STATS ---
+      scaleLabel.textContent = `${topScale.toFixed(1)} px/mm`;
+      elSize.textContent = `${fmtDim(mod.w, unit)} × ${fmtDim(mod.d, unit)} × ${fmtDim(mod.h, unit)}`;
+      elInner.textContent = mInfo.inner;
+      elMass.textContent = fmtMass(mod.massG, unit);
+      elNote.textContent = mInfo.note;
+
+      let take = '';
+      if (refKey === 'phone') {
+        const diff = Math.round(mod.w - ref.w);
+        if (diff < -5) {
+          take = fillTpl(data.takeaways.shorterLen, { pct: Math.round((1 - mod.w / ref.w) * 100), ref: rInfo.name });
+        } else {
+          take = fillTpl(data.takeaways.similarLen, { mm: Math.abs(diff), ref: rInfo.name });
+        }
+      } else if (refKey === 'can') {
+        take = fillTpl(data.takeaways.shorterHeight, { pct: Math.round((1 - mod.h / ref.h) * 100), ref: rInfo.name });
+      } else if (refKey === 'card') {
+        const mult = ((mod.w * mod.d) / (ref.w * ref.d)).toFixed(1);
+        take = fillTpl(data.takeaways.compactCard, { mult });
+      } else {
+        const pct = Math.round(((mod.w * mod.d) / (ref.w * ref.d)) * 100);
+        take = fillTpl(data.takeaways.areaShare, { pct, ref: rInfo.name });
+      }
+      elTake.textContent = take;
+    }
+
+    root.querySelectorAll<HTMLButtonElement>('[data-sc-mod]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        modKey = btn.dataset.scMod as ModKey;
+        root.querySelectorAll('[data-sc-mod]').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+        render();
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-sc-ref]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        refKey = btn.dataset.scRef as RefKey;
+        root.querySelectorAll('[data-sc-ref]').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+        render();
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-sc-unit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        unit = btn.dataset.scUnit as Unit;
+        root.querySelectorAll('[data-sc-unit]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        render();
+      });
+    });
+
+    render();
+  });
+</script>
+
+<style>
+  .scale-cmp { min-width: 0; max-width: 100%; }
+  .sc-panel {
+    padding: clamp(18px, 2.5vw, 28px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .sc-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    align-items: end;
+    justify-content: space-between;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .sc-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; max-width: 100%; }
+  .sc-controls :global(.segmented) { max-width: 100%; overflow-x: auto; }
+  .sc-controls :global(.segmented button) { height: 34px; padding: 0 12px; font-size: 13px; }
+  .sc-label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .sc-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; min-width: 0; max-width: 100%; }
+  .sc-stage {
+    margin: 0;
+    min-width: 0;
+    max-width: 100%;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, hsl(215 20% 7%), hsl(215 24% 5%));
+    overflow: hidden;
+  }
+  .sc-cap {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 10px 14px; border-bottom: 1px solid var(--line);
+    font-size: 11px; color: var(--text-2); letter-spacing: .06em; text-transform: uppercase;
+  }
+  .sc-cap-note { font-size: 11px; color: var(--muted); text-transform: none; letter-spacing: 0; text-align: right; }
+  .sc-svg { display: block; width: 100%; max-width: 100%; height: auto; }
+  .sc-stats {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+    padding-top: 14px; border-top: 1px solid var(--line);
+    min-width: 0;
+  }
+  .sc-stat-l { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 5px; }
+  .sc-stat-v { display: block; font-size: 14.5px; font-weight: 600; color: var(--text); }
+  .sc-stat-accent .sc-stat-v { color: var(--accent); }
+  .sc-note-s { margin: 4px 0 0; font-size: 12px; line-height: 1.4; color: var(--muted); }
+  .sc-foot { margin: 0; font-size: 11.5px; color: var(--muted); }
+  @media (max-width: 960px) {
+    .sc-grid { grid-template-columns: minmax(0, 1fr); }
+    .sc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 620px) {
+    .sc-controls :global(.segmented) { flex-wrap: wrap; border-radius: 14px; }
+    .sc-controls :global(.segmented button) { height: 32px; padding: 0 10px; font-size: 12.5px; }
+    .sc-stats { grid-template-columns: minmax(0, 1fr); }
+    .sc-cap { flex-direction: column; align-items: flex-start; gap: 3px; }
+    .sc-cap-note { text-align: left; }
+  }
+</style>

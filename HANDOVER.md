@@ -9,6 +9,8 @@
 - Added 3 gated engineering downloads (`ds-duo`, `step-duo`, `guide-sync-link`) on `/duo/` and `/resources/`.
 - Extended `/configure/` with a platform architecture selector (`Rugged Compute` vs. `EuroEdge Duo`), Duo mode/tier/camera/Twin Bridge options (`?product=duo`, `?mode=cluster`), and sequential section numbering.
 - Added uniform hardware renders `src/assets/img/duo.jpg`, `src/assets/img/switch-module.jpg`, `src/assets/img/duo-stack.jpg`, and regenerated `src/assets/img/stack.jpg` (registered in `src/data/images.ts`) so single-unit (`hero-module.jpg`, `switch-module.jpg`), 2-unit (`duo.jpg`, `stack.jpg`), and 3-unit (`duo-stack.jpg`) product views match the rubber-bumpered chassis design across Home, Switch, Duo, Customization, Film, and the 6 configurator states.
+- Renamed Module 2 across all 4 languages and configurator/email payloads to **Managed IP67 Switch & Smart Power Hub** (nav/short label: `Switch & Power Hub`; stack title: `Compute + Power Hub`; pricing unchanged at `€2,200` excl. VAT).
+- Added interactive proportional 1:1 physical scale comparator (`src/components/ScaleCompare.astro`) on Home, `/compute/`, `/duo/`, and `/switch/` comparing Duo `1×`, Rugged Compute, Switch & Power Hub, and Full Stack next to a 6.3" Smartphone, 330 ml Soda Can, Credit/ID Card, and 14" Laptop in Top-Down Footprint and Side-Elevation Height views (`mm`/`in`).
 
 ## Files (Google Drive)
 - **euro-edge-site.zip**: the complete ready-to-host build (all of `dist/`). Unzip over the web root to deploy cleanly with matching `/_astro/*` asset hashes.

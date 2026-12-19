@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import SwitchDemos from '../components/SwitchDemos.astro';
+import ScaleCompare from '../components/ScaleCompare.astro';
 import Arrow from '../components/Arrow.astro';
 import { img } from '../data/images';
 import { getDict, lp, type Lang } from '../i18n';
@@ -34,6 +35,10 @@ const s = t.switchPage;
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="container section-tight">
+    <ScaleCompare lang={lang} defaultModule="switch" />
   </section>
 
   <section class="container" style="padding-bottom:var(--section)">

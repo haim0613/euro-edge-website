@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import DuoDemo from '../components/DuoDemo.astro';
+import ScaleCompare from '../components/ScaleCompare.astro';
 import Arrow from '../components/Arrow.astro';
 import { img } from '../data/images';
 import { getDict, lp, type Lang } from '../i18n';
@@ -59,6 +60,10 @@ const dl = [
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="container section-tight">
+    <ScaleCompare lang={lang} defaultModule="duo" />
   </section>
 
   <section class="container section-tight">

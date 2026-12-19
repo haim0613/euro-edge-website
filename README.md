@@ -8,10 +8,10 @@ Built with [Astro](https://astro.build) (static output) and vanilla CSS. Images 
 
 | Route | Purpose |
 |---|---|
-| `/` | Cinematic hero, film storyboard, before/after consolidation, platform, applications, comparison, QA proof, FAQ |
-| `/compute/` | Rugged Compute: interactive 3D exploded view (centered/responsive Z-stack in `ExplodedView.astro`), tiered spec table, gated downloads |
-| `/duo/` | EuroEdge Duo (`105 × 85 mm`, `LTC4359` 100 V power front-end, `ISO1430/ISO1410`): interactive solo/cluster & failover simulator, SYNC-LINK modes, Twin-Cluster software, specs, downloads |
-| `/switch/` | Multi-Comm & Power Switch: interactive link-bonding and remote power-cycle demos |
+| `/` | Cinematic hero, film storyboard, before/after consolidation, platform, interactive 1:1 physical scale comparator, applications, comparison, QA proof, FAQ |
+| `/compute/` | Rugged Compute: interactive 3D exploded view (centered/responsive Z-stack in `ExplodedView.astro`), physical scale comparator, tiered spec table, gated downloads |
+| `/duo/` | EuroEdge Duo (`105 × 85 mm`, `LTC4359` 100 V power front-end, `ISO1430/ISO1410`): interactive solo/cluster & failover simulator, SYNC-LINK modes, physical scale comparator, Twin-Cluster software, specs, downloads |
+| `/switch/` | Managed IP67 Switch & Smart Power Hub: interactive link-bonding and remote power-cycle demos, physical scale comparator |
 | `/applications/` | UAV, USV, UGV and industrial use cases (anchors `#uav`, `#usv`, `#ugv`, `#industrial`) |
 | `/customization/` | Core platform + fast customization offer and 6-week timeline |
 | `/quality/` | 7-step QA pipeline and compliance marks |
