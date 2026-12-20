@@ -7,8 +7,8 @@ export const site = {
   name: 'Euro EDGE',
   legalName: 'Euro EDGE Sp. z o.o.',
   // TODO: replace with the real company contact details before launch.
-  email: 'sales@euro-edge.eu',
-  url: 'https://euro-edge.eu',
+  email: 'sales@euro-edge.com',
+  url: 'https://euro-edge.com',
 };
 
 /** Indicative pricing in EUR, excl. VAT (source: business plan v5 & Duo v2.0). */
