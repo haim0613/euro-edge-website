@@ -1,0 +1,14 @@
+.git/
+.github/
+.astro/
+node_modules/
+src/
+scripts/
+*.zip
+.env
+.env.*
+!.env.example
+firebase.json
+.firebaserc
+README.md
+HANDOVER.md
